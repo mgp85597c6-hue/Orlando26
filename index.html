@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ebony &amp; Jack's Orlando Adventure 2026</title>
+<meta name="theme-color" content="#8e2597">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Orlando 26">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  /* sunset-over-the-parks sky */
+  --sky1:#4b1fa3; --sky2:#8e2597; --sky3:#d43a7e; --sky4:#ff7a59; --peach:#ffb26b;
+  --gold:#ffc83d; --gold2:#ffe08a;
+  --ink:#241a45; --muted:#6a5f86; --line:#ece4f2; --card:#ffffff; --cream:#fff5ec;
+  --good:#2e9e6b; --pink:#ff4d94;
+  /* park accents (brightened) */
+  --mk:#9d5ce0; --epcot:#12b5c9; --hs:#e0503a; --ak:#3fa64a; --epic:#8b3ff2;
+  --sw:#1f8fd6; --busch:#e07a1c; --water:#17b3c4; --disney:#3a6be0;
+  --font-display:'Futura','Futura PT','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --font-body:'Avenir Next','Avenir','Segoe UI',Roboto,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  min-height:100vh;
+  padding-bottom:86px;
+  background:#8e2597;
+  -webkit-text-size-adjust:100%;
+  overscroll-behavior-y:none;
+}
+/* fixed sunset layer: iOS Safari ignores background-attachment:fixed,
+   so the sky lives on its own fixed element and never shifts or repaints */
+body::before{content:'';position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(1100px 460px at 50% -140px,rgba(255,255,255,.30),transparent 60%),
+    linear-gradient(180deg,#4b1fa3 0%,#8e2597 32%,#d43a7e 58%,#ff7a59 84%,#ffb26b 100%);
+}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:.4px}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 15px}
+.hidden{display:none!important}
+
+/* ---------- hero ---------- */
+header{position:relative;padding:calc(env(safe-area-inset-top) + 22px) 0 8px;text-align:center;color:#fff;overflow:hidden}
+.eyebrow{font-family:var(--font-display);text-transform:uppercase;letter-spacing:5px;font-size:11px;
+  color:var(--gold2);text-shadow:0 1px 10px rgba(0,0,0,.25)}
+h1.title{font-size:34px;line-height:1.06;margin:8px 12px 4px;font-weight:800;
+  text-transform:uppercase;letter-spacing:1px;
+  text-shadow:0 3px 22px rgba(0,0,0,.28),0 0 30px rgba(255,200,61,.25)}
+h1.title span{color:var(--gold);display:block;font-size:38px}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);opacity:.85;
+  box-shadow:0 0 8px 2px rgba(255,224,138,.7);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .spark{animation:twinkle 3.2s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:.95;transform:scale(1.1)}}
+}
+
+/* ---------- countdown ---------- */
+.countdown{margin:18px auto 4px;display:flex;justify-content:center;gap:9px}
+.cd-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,224,138,.45);
+  border-radius:16px;padding:12px 6px;min-width:70px;backdrop-filter:blur(8px);
+  box-shadow:0 8px 26px rgba(40,10,60,.28)}
+.cd-num{font-family:var(--font-display);font-size:30px;font-weight:800;color:#fff;line-height:1;
+  text-shadow:0 0 18px rgba(255,200,61,.4)}
+.cd-lab{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--gold2);margin-top:6px}
+.cd-note{color:#fff;opacity:.92;font-size:12.5px;margin-top:10px;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.today-banner{background:linear-gradient(135deg,var(--gold),#ffb347);color:#3a2406;
+  border-radius:20px;padding:16px 18px;margin:18px 2px 2px;text-align:left;cursor:pointer;
+  box-shadow:0 12px 30px rgba(255,150,40,.4)}
+.today-banner .tb-k{font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:800}
+.today-banner .tb-t{font-family:var(--font-display);font-size:22px;font-weight:800;margin:4px 0 2px}
+.today-banner .tb-s{font-size:13px;opacity:.9}
+
+/* ---------- quick actions ---------- */
+.quick{display:flex;gap:10px;margin:18px 0 4px}
+.quick a{flex:1;text-decoration:none;background:rgba(255,255,255,.95);border-radius:16px;
+  padding:13px 8px;text-align:center;font-size:12.5px;font-weight:800;color:var(--sky1);
+  box-shadow:0 8px 22px rgba(40,10,60,.22);display:flex;flex-direction:column;align-items:center;gap:5px}
+.quick a .qi{font-size:20px}
+
+/* ---------- cards / section labels ---------- */
+.card{background:var(--card);border-radius:22px;padding:17px;margin:14px 0;
+  box-shadow:0 14px 36px rgba(40,10,60,.24)}
+.section-h{color:#fff;font-family:var(--font-display);font-size:13px;text-transform:uppercase;
+  letter-spacing:3px;margin:24px 4px 4px;text-shadow:0 1px 10px rgba(0,0,0,.22)}
+
+/* ---------- plan at a glance ---------- */
+.glance-row{display:flex;gap:13px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.glance-row:last-child{border-bottom:none}
+.glance-date{min-width:50px;text-align:center}
+.glance-date .d{font-family:var(--font-display);font-size:24px;font-weight:800;line-height:1}
+.glance-date .m{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.glance-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.glance-body .gl1{font-weight:800;font-size:14.5px}
+.glance-body .gl2{font-size:12.5px;color:var(--muted);margin-top:2px}
+.glance-chev{margin-left:auto;color:var(--sky3);font-size:22px;font-weight:800}
+
+/* ---------- bottom nav ---------- */
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:40;
+  background:rgba(40,16,74,.9);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,224,138,.28);
+  padding:7px 4px calc(env(safe-area-inset-bottom) + 7px);
+  display:flex;justify-content:space-around}
+nav.tabs button{background:none;border:none;color:#c9b8ef;font:inherit;font-size:10.5px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 4px;flex:1;cursor:pointer}
+nav.tabs button .ti{font-size:19px}
+nav.tabs button.active{color:var(--gold)}
+
+.page{display:none;animation:fade .28s ease}
+.page.active{display:block}
+@media(prefers-reduced-motion:no-preference){@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+.page-title{color:#fff;font-size:28px;font-weight:800;text-transform:uppercase;letter-spacing:1px;
+  margin:10px 4px 0;text-align:center;text-shadow:0 2px 16px rgba(0,0,0,.25)}
+.page-sub{color:#fff;opacity:.86;text-align:center;font-size:13px;margin:4px 8px 4px;text-shadow:0 1px 8px rgba(0,0,0,.2)}
+
+/* ---------- day-by-day: horizontal day strip ---------- */
+.day-strip{display:flex;gap:9px;overflow-x:auto;padding:8px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.day-strip::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.92);
+  border-radius:16px;padding:9px 13px;min-width:88px;text-align:left;cursor:pointer;color:var(--ink);
+  box-shadow:0 6px 16px rgba(40,10,60,.2)}
+.pill .pd{display:block;font-family:var(--font-display);font-weight:800;font-size:15px;line-height:1}
+.pill .pl{display:block;font-size:11px;color:var(--muted);margin-top:3px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.pill.on{color:#fff}
+.pill.on .pl{color:rgba(255,255,255,.9)}
+
+/* ---------- day panel ---------- */
+.day-hero{border-radius:22px;padding:18px 18px 16px;color:#fff;margin:6px 0 4px;
+  box-shadow:0 14px 34px rgba(40,10,60,.3);position:relative;overflow:hidden}
+.day-hero::after{content:'';position:absolute;right:-30px;top:-30px;width:140px;height:140px;
+  border-radius:50%;background:rgba(255,255,255,.14)}
+.day-hero .dh-day{font-size:11px;text-transform:uppercase;letter-spacing:3px;font-weight:800;opacity:.95}
+.day-hero .dh-loc{font-family:var(--font-display);font-size:26px;font-weight:800;margin:5px 0 4px;line-height:1.05}
+.day-hero .dh-sub{font-size:13px;opacity:.94;line-height:1.35;max-width:88%}
+
+.dtoggle{display:flex;gap:6px;margin:14px 0 6px;background:rgba(255,255,255,.9);border-radius:14px;padding:5px;
+  box-shadow:0 6px 16px rgba(40,10,60,.14)}
+.dtoggle button{flex:1;border:none;background:none;font:inherit;font-size:13px;font-weight:800;
+  padding:10px;border-radius:10px;color:var(--muted);cursor:pointer;font-family:var(--font-display)}
+.dtoggle button.on{background:var(--card);color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.12)}
+
+/* ---------- timeline ---------- */
+.tl-item{position:relative;display:grid;grid-template-columns:50px 1fr;gap:12px;padding-bottom:16px}
+.tl-time{font-family:var(--font-display);font-weight:800;font-size:12px;color:var(--ink);opacity:.85;
+  text-align:right;padding-top:5px;white-space:nowrap}
+.tl-main{position:relative;padding-left:40px}
+.tl-main::before{content:'';position:absolute;left:14px;top:30px;bottom:-16px;width:2px;background:var(--line)}
+.tl-item:last-child .tl-main::before{display:none}
+.tl-ic{position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:#fff;
+  border:2.5px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:15px;
+  box-shadow:0 3px 10px rgba(40,10,60,.16)}
+.tl-t{font-weight:800;font-size:14.5px;line-height:1.25}
+.tl-n{font-size:12.8px;color:var(--muted);margin-top:4px;line-height:1.42}
+.tl-menu{margin-top:9px}
+
+.btn{display:inline-block;text-decoration:none;background:var(--sky1);color:#fff;
+  border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:800;border:none;cursor:pointer;
+  white-space:nowrap;font-family:var(--font-display)}
+.btn.gold{background:var(--gold);color:#3a2406}
+.btn.ghost{background:#fff;color:var(--sky1);border:2px solid var(--sky1)}
+.btn.sm{padding:7px 11px;font-size:11.5px}
+
+.route-item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.route-item:last-child{border-bottom:none}
+.route-item .ri-t{font-size:13.5px;font-weight:700;line-height:1.3}
+.route-item .ri-t small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:2px}
+
+/* accent helpers */
+.acc-mk{background:var(--mk)}.acc-epcot{background:var(--epcot)}.acc-hs{background:var(--hs)}
+.acc-ak{background:var(--ak)}.acc-epic{background:var(--epic)}.acc-sw{background:var(--sw)}
+.acc-busch{background:var(--busch)}.acc-water{background:var(--water)}.acc-disney{background:var(--disney)}
+
+/* ---------- rides ---------- */
+.park-pick{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.park-pick::-webkit-scrollbar{display:none}
+.park-pick button{white-space:nowrap;border:none;font:inherit;font-size:12.5px;font-weight:800;
+  padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.92);color:var(--sky1);cursor:pointer;
+  box-shadow:0 6px 14px rgba(40,10,60,.18);font-family:var(--font-display)}
+.park-pick button.on{color:#fff}
+.ride-head{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 8px}
+.ride-head h3{color:#fff;font-size:22px;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.ride-head .prog{color:#fff;font-size:12.5px;opacity:.92;font-weight:700}
+.ride{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ride:last-child{border-bottom:none}
+.ride .rk{min-width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:800;font-size:15px;color:#fff;flex:0 0 auto}
+.ride .rname{flex:1;font-size:14.5px;font-weight:700;line-height:1.25}
+.ride .rname small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:2px}
+.ride.done .rname{text-decoration:line-through;color:var(--muted)}
+.chk{width:28px;height:28px;border-radius:9px;border:2.5px solid var(--line);flex:0 0 auto;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.chk.on{background:var(--good);border-color:var(--good)}
+.medal{font-size:19px}
+
+/* ---------- budget ---------- */
+.bud-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.bud-total .bt-big{font-family:var(--font-display);font-size:32px;font-weight:800}
+.bud-bar{height:14px;border-radius:9px;background:var(--cream);overflow:hidden;margin:8px 0 4px}
+.bud-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--good),#5ec98d)}
+.bud-bar.over span{background:linear-gradient(90deg,#ff4d94,#ff8a8a)}
+.bud-line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.bud-line label{flex:1;font-size:13.5px;font-weight:700}
+.bud-line label small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:2px}
+.bud-line .cur{color:var(--muted);font-weight:800}
+.bud-line input{width:82px;padding:9px;border:2px solid var(--line);border-radius:11px;font:inherit;
+  font-size:14px;text-align:right;font-weight:800;color:var(--sky1)}
+.pill-lab{display:inline-block;background:var(--cream);border-radius:20px;padding:3px 11px;font-size:11px;font-weight:800;color:var(--muted)}
+
+/* ---------- checklists ---------- */
+.acc{border:1px solid var(--line);border-radius:14px;margin:9px 0;overflow:hidden}
+.acc-h{background:var(--cream);padding:12px 14px;font-weight:800;font-size:14px;display:flex;
+  justify-content:space-between;cursor:pointer;font-family:var(--font-display)}
+.acc-h .ac-count{font-size:12px;color:var(--muted);font-weight:600;font-family:var(--font-body)}
+.acc-b{display:none;padding:6px 14px 12px}
+.acc.open .acc-b{display:block}
+.chkline{display:flex;align-items:center;gap:10px;padding:7px 0}
+.chkline .cbox{width:23px;height:23px;border-radius:7px;border:2.5px solid var(--line);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;cursor:pointer}
+.chkline .cbox.on{background:var(--good);border-color:var(--good)}
+.chkline span.lbl{font-size:13.5px}
+.chkline.done span.lbl{text-decoration:line-through;color:var(--muted)}
+.cols2{columns:2;column-gap:18px}
+@media(max-width:430px){.cols2{columns:1}}
+
+/* ---------- quiz ---------- */
+.quiz-card{min-height:120px}
+.q-title{font-size:19px;font-weight:800;font-family:var(--font-display);margin:2px 0 4px}
+.q-sub{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.4}
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.q-opts button{border:2px solid var(--line);background:#fff;font:inherit;font-size:14.5px;font-weight:700;
+  padding:14px 16px;border-radius:14px;text-align:left;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:10px}
+.q-opts button:active{background:var(--cream)}
+.q-opts select{width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:15px}
+.q-result{background:linear-gradient(135deg,#fff,var(--cream));border:1px solid var(--line);
+  border-radius:18px;padding:18px;text-align:center}
+.q-result .qr-k{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--sky3);font-weight:800}
+.q-result .qr-big{font-family:var(--font-display);font-size:24px;font-weight:800;margin:8px 0 6px}
+.q-result .qr-s{font-size:13.5px;color:#54607d;margin-bottom:12px;line-height:1.45}
+.q-back{background:none;border:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;margin-top:16px;font-weight:600}
+.note{font-size:12px;color:var(--muted);font-style:italic;margin-top:8px}
+.foot{text-align:center;color:#fff;opacity:.62;font-size:11px;padding:22px 0 6px;text-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* ---------- hero skyline ---------- */
+.skyline{display:block;width:100%;height:64px;margin-top:8px;opacity:.9}
+
+/* ---------- overview ride mission ---------- */
+.stat-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.st-big{font-family:var(--font-display);font-size:30px;font-weight:800;line-height:1.1}
+.st-of{font-size:15px;color:var(--muted);font-weight:700}
+
+/* ---------- now / next chips ---------- */
+.chip{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  border-radius:8px;padding:2.5px 8px;margin-left:8px;vertical-align:2px}
+.chip-now{background:var(--gold);color:#3a2406}
+.chip-next{background:var(--line);color:var(--muted)}
+.tl-item.now .tl-ic{box-shadow:0 0 14px 3px rgba(255,200,61,.6)}
+
+/* ---------- confetti ---------- */
+.conf{position:fixed;width:8px;height:8px;border-radius:2px;z-index:99;pointer-events:none;
+  animation:conffall 1.15s ease-out forwards}
+@keyframes conffall{
+  0%{transform:translate(0,0) rotate(0deg);opacity:1}
+  100%{transform:translate(var(--dx),150px) rotate(320deg);opacity:0}
+}
+
+/* ---------- svg icon set ---------- */
+.ic{width:16px;height:16px;display:block}
+.tl-ic .ic{color:var(--accent)}
+nav.tabs .ti{display:flex}
+nav.tabs .ti .ic{width:21px;height:21px}
+.quick .qi{display:flex}
+.quick .qi .ic{width:21px;height:21px;color:var(--sky2)}
+.qic{display:inline-flex;flex:0 0 auto}
+.qic .ic{width:18px;height:18px;color:var(--sky1)}
+.msvg{width:27px;height:27px;display:block;font-family:var(--font-display)}
+.cd-bed{display:inline-block;vertical-align:-2px;margin-right:5px}
+.cd-bed .ic{width:14px;height:14px;display:inline-block}
+
+/* ---------- compact header on non-Overview tabs ---------- */
+body:not([data-tab="overview"]) header{padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:2px}
+body:not([data-tab="overview"]) .skyline,
+body:not([data-tab="overview"]) .eyebrow,
+body:not([data-tab="overview"]) .spark{display:none}
+body:not([data-tab="overview"]) h1.title{font-size:16px;letter-spacing:2px;margin:2px 12px}
+body:not([data-tab="overview"]) h1.title span{display:inline;font-size:16px;margin-left:7px}
+
+/* ---------- native-feel touch polish ---------- */
+button,.pill,.glance-row,.ride,.chk,.cbox,.chkline,.quick a,.btn,.acc-h{
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* ---------- add-to-home-screen hint ---------- */
+.a2hs{position:relative;background:rgba(255,255,255,.96);border:2px solid var(--gold);border-radius:18px;
+  padding:13px 42px 13px 16px;margin:14px 0 2px;box-shadow:0 10px 26px rgba(40,10,60,.25)}
+.a2hs-t{font-family:var(--font-display);font-weight:800;font-size:15px}
+.a2hs-s{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.a2hs-x{position:absolute;top:6px;right:8px;border:none;background:none;font-size:22px;color:var(--muted);cursor:pointer;padding:4px 8px}
+</style>
+</head>
+<body data-tab="overview">
+
+<header class="wrap" id="hero">
+  <div class="eyebrow">4 – 20 September 2026</div>
+  <h1 class="title">Ebony &amp; Jack's<span>Orlando Adventure</span></h1>
+  <svg class="skyline" viewBox="0 0 720 90" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <g fill="rgba(30,8,54,.5)">
+      <rect x="0" y="78" width="720" height="12"/>
+      <path d="M62 80 l5 -28 c-9 6 -18 8 -27 5 c9 -2 16 -7 20 -13 c-9 2 -16 1 -22 -4 c9 0 17 -3 22 -9 c4 6 11 9 20 9 c-7 4 -13 6 -20 6 c7 5 14 8 22 8 c-9 3 -17 2 -24 -2 l9 28 z"/>
+      <path d="M120 80 q45 -60 90 0 l-9 0 q-36 -46 -72 0 z"/>
+      <circle cx="238" cy="56" r="17" fill="none" stroke="rgba(30,8,54,.5)" stroke-width="6"/>
+      <rect x="330" y="40" width="12" height="40"/>
+      <polygon points="336,20 329,40 343,40"/>
+      <rect x="352" y="18" width="16" height="62"/>
+      <polygon points="360,-4 351,18 369,18"/>
+      <rect x="378" y="40" width="12" height="40"/>
+      <polygon points="384,20 377,40 391,40"/>
+      <rect x="322" y="60" width="76" height="20"/>
+      <circle cx="520" cy="48" r="26" fill="none" stroke="rgba(30,8,54,.5)" stroke-width="5"/>
+      <circle cx="520" cy="48" r="4"/>
+      <path d="M516 48 L508 80 L512 80 L520 52 L528 80 L532 80 L524 48 Z"/>
+      <path d="M652 80 l5 -28 c-9 6 -18 8 -27 5 c9 -2 16 -7 20 -13 c-9 2 -16 1 -22 -4 c9 0 17 -3 22 -9 c4 6 11 9 20 9 c-7 4 -13 6 -20 6 c7 5 14 8 22 8 c-9 3 -17 2 -24 -2 l9 28 z"/>
+    </g>
+  </svg>
+</header>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview" class="page active">
+  <div class="wrap">
+    <div class="a2hs hidden" id="a2hs">
+      <button class="a2hs-x" id="a2hsClose" aria-label="Dismiss">×</button>
+      <div class="a2hs-t">Make it a proper app</div>
+      <div class="a2hs-s">Tap Safari's <b>Share</b> button, then <b>Add to Home Screen</b> — full screen, works offline, own icon.</div>
+    </div>
+    <div id="cdMount"></div>
+
+    <div class="quick">
+      <a id="villaBtn" href="#"><span class="qi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 21c0-6 .8-9 2.8-11"/><path d="M15.3 10C12.5 8 9.4 8.6 7.4 10.8c2.8-1 4.8-.2 5.9.9"/><path d="M15.3 10c.8-3 3.6-4.4 6.6-3.6-2.9.2-4.7 2-4.9 4"/><path d="M15.3 10c3-.7 5 .9 6 3-2-1.8-4-2-5.8-1"/><path d="M4.5 21h15"/></svg></span>Take me to the villa</a>
+      <a href="https://www.bbc.co.uk/weather/4167147" target="_blank" rel="noopener"><span class="qi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.8M12 18.7v2.8M2.5 12h2.8M18.7 12h2.8M5.3 5.3l2 2M16.7 16.7l2 2M18.7 5.3l-2 2M7.3 16.7l-2 2"/></svg></span>Orlando weather</a>
+    </div>
+
+    <div class="section-h">Ride mission</div>
+    <div class="card" id="statsMount"></div>
+
+    <div class="section-h">Plan at a glance</div>
+    <div class="card" id="glanceMount"></div>
+    <div class="foot">Tap any day for its full timeline · Add to Home Screen to save &amp; use offline</div>
+  </div>
+</section>
+
+<!-- ============ DAY BY DAY ============ -->
+<section id="daybyday" class="page">
+  <div class="wrap">
+    <h2 class="page-title">Day by day</h2>
+    <p class="page-sub">Pick a day along the top — every stop has a time, a fun fact and a tip</p>
+    <div class="day-strip" id="dayStrip"></div>
+    <div id="dayPanel"></div>
+    <div class="foot"></div>
+  </div>
+</section>
+
+<!-- ============ RIDES & SHOWS ============ -->
+<section id="rides" class="page">
+  <div class="wrap">
+    <h2 class="page-title">Rides &amp; shows</h2>
+    <p class="page-sub">Ranked by what you two most want to do · tick them off as you go</p>
+    <div class="park-pick" id="parkPick"></div>
+    <div class="ride-head"><h3 id="ridePark"></h3><span class="prog" id="rideProg"></span></div>
+    <div class="card" id="rideMount"></div>
+    <div class="foot"></div>
+  </div>
+</section>
+
+<!-- ============ INFO ============ -->
+<section id="info" class="page">
+  <div class="wrap">
+    <h2 class="page-title">Info</h2>
+    <p class="page-sub">Budget · packing · what to print</p>
+
+    <div class="section-h">Budget tracker · $3,000</div>
+    <div class="card">
+      <div class="bud-total">
+        <div><div class="pill-lab">Spent so far</div><div class="bt-big" id="budSpent">$0</div></div>
+        <div style="text-align:right"><div class="pill-lab">Left of $3,000</div><div class="bt-big" id="budLeft">$3,000</div></div>
+      </div>
+      <div class="bud-bar" id="budBarWrap"><span id="budBar" style="width:0%"></span></div>
+      <p class="note">Flights, hotel, car, insurance, park tickets, Medieval Times &amp; dining passes are already paid. These are my estimates for what's left to pay — tap any figure to change it.</p>
+      <div id="budMount"></div>
+    </div>
+
+    <div class="section-h">Packing list</div>
+    <div class="card" id="packMount"></div>
+
+    <div class="section-h">To print / have ready</div>
+    <div class="card" id="printMount"></div>
+    <div class="foot"></div>
+  </div>
+</section>
+
+<!-- ============ WHAT'S NEXT ============ -->
+<section id="whatsnext" class="page">
+  <div class="wrap">
+    <h2 class="page-title">What's next?</h2>
+    <p class="page-sub">Bored or hungry? Let's decide.</p>
+    <div class="card quiz-card" id="quizMount"></div>
+    <div class="foot"></div>
+  </div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="overview" class="active"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c1 5 3.8 7.8 8.8 8.8-5 1-7.8 3.8-8.8 8.8-1-5-3.8-7.8-8.8-8.8 5-1 7.8-3.8 8.8-8.8z"/></svg></span>Overview</button>
+  <button data-tab="daybyday"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8.3 3v4M15.7 3v4"/></svg></span>Day by day</button>
+  <button data-tab="rides"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M2.5 17C6 7.5 10 5.5 12 9c1.4 2.6-3 4-3 1.2 0-3.8 6.8-5.6 12.5 2.8"/></svg></span>Rides</button>
+  <button data-tab="info"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6.3 9.5v.01M17.7 14.5v.01"/></svg></span>Info</button>
+  <button data-tab="whatsnext"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M15.5 8.5l-1.9 5.1-5.1 1.9 1.9-5.1z" fill="currentColor" stroke="none"/></svg></span>What's next</button>
+</nav>
+
+<script>
+/* ============================================================
+   STORAGE
+============================================================ */
+const NS='ejorl_';
+const store={
+  get(k,d){try{const v=localStorage.getItem(NS+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(NS+k,JSON.stringify(v));}catch(e){}}
+};
+
+/* ============================================================
+   MAP + MENU HELPERS
+============================================================ */
+const M=s=>encodeURIComponent(s);
+const mapTo=dest=>`https://www.google.com/maps/dir/?api=1&destination=${M(dest)}&travelmode=driving`;
+const mapDir=(from,to)=>`https://www.google.com/maps/dir/?api=1&origin=${M(from)}&destination=${M(to)}&travelmode=driving`;
+const gsearch=q=>`https://www.google.com/search?q=${M(q)}`;
+
+/* place strings */
+const P={
+  home:"Pontefract, UK",
+  knights:"Elland Road Ice Arena, Leeds",
+  manAir:"Manchester Airport",
+  hiMan:"Holiday Inn Manchester Airport",
+  mco:"Orlando International Airport",
+  walmart:"Walmart Supercenter, W Irlo Bronson Memorial Hwy, Kissimmee FL",
+  villa:"Holiday Inn Club Vacations At Orange Lake Resort, Kissimmee FL",
+  mcd:"McDonald's, W Irlo Bronson Memorial Hwy, Kissimmee FL",
+  typhoon:"Disney's Typhoon Lagoon Water Park, Orlando FL",
+  cicis:"Cicis Pizza, Kissimmee FL",
+  piratescove:"Pirate's Cove Adventure Golf, Orlando FL",
+  discovery:"Discovery Cove, Orlando FL",
+  mk:"Magic Kingdom Park, Orlando FL",
+  goldencorral:"Golden Corral, Kissimmee FL",
+  epic:"Universal Epic Universe, Orlando FL",
+  basspro:"Bass Pro Shops, Orlando FL",
+  fivebelow:"Five Below, Orlando FL",
+  charwarehouse:"Disney Character Warehouse Orlando Vineland Premium Outlets",
+  db:"Dave & Buster's, Orlando FL",
+  medieval:"Medieval Times Dinner & Tournament, Kissimmee FL",
+  seaworld:"SeaWorld Orlando",
+  epcot:"EPCOT, Orlando FL",
+  olive:"Olive Garden Italian Restaurant, Orlando FL",
+  bobevans:"Bob Evans Restaurant, Kissimmee FL",
+  blizzard:"Disney's Blizzard Beach Water Park, Orlando FL",
+  topgolf:"Topgolf Orlando",
+  busch:"Busch Gardens Tampa Bay",
+  chickfila:"Chick-fil-A, Tampa FL",
+  springs:"Disney Springs, Orlando FL",
+  rainforest:"Rainforest Cafe, Disney Springs, Orlando FL",
+  frogs:"Senor Frog's Orlando, International Drive, Orlando FL",
+  dennys:"Denny's, Orlando FL",
+  hs:"Disney's Hollywood Studios, Orlando FL",
+  animal:"Disney's Animal Kingdom, Orlando FL",
+  cheddars:"Cheddar's Scratch Kitchen, Orlando FL",
+  ihop:"IHOP, Kissimmee FL"
+};
+
+/* dining menus (official where known, search fallback where unsure) */
+const MENU={
+  mcd:"https://www.mcdonalds.com/us/en-us/full-menu.html",
+  cicis:"https://www.cicis.com/menu",
+  orangelake:gsearch("Orange Lake Resort restaurants menu"),
+  mkqs:"https://disneyworld.disney.go.com/dining/magic-kingdom/",
+  goldencorral:"https://www.goldencorral.com/menu/",
+  epicdining:"https://www.universalorlando.com/web/en/us/things-to-do/dining",
+  db:"https://www.daveandbusters.com/us/en/eat-drink",
+  medieval:"https://www.medievaltimes.com/plan-your-visit/dinner-and-show.stml",
+  seaworld:"https://seaworld.com/orlando/dining/",
+  biergarten:"https://disneyworld.disney.go.com/dining/epcot/biergarten-restaurant/menus/",
+  olive:"https://www.olivegarden.com/menu",
+  bobevans:"https://www.bobevans.com/menu",
+  topgolf:"https://topgolf.com/us/orlando/food-drink/",
+  busch:"https://buschgardens.com/tampa/dining/",
+  chickfila:"https://www.chick-fil-a.com/menu",
+  rainforest:"https://www.rainforestcafe.com/menus/",
+  frogs:gsearch("Senor Frog's Orlando menu"),
+  dennys:"https://www.dennys.com/food",
+  scifi:"https://disneyworld.disney.go.com/dining/hollywood-studios/sci-fi-dine-in-theater-restaurant/menus/",
+  ihop:"https://www.ihop.com/en/menu",
+  cheddars:"https://www.cheddars.com/menu"
+};
+
+/* ============================================================
+   SVG ICON SET (one consistent line style on every device)
+============================================================ */
+const IC=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const _P={"hockey": "<path d=\"M6 3l6 11\"/><path d=\"M12 14l-3 5H4\"/><ellipse cx=\"18\" cy=\"18.5\" rx=\"3\" ry=\"1.5\"/>", "car": "<path d=\"M5 15l1.5-5a2 2 0 0 1 1.9-1.5h7.2a2 2 0 0 1 1.9 1.5L19 15\"/><rect x=\"3.5\" y=\"14\" width=\"17\" height=\"4.5\" rx=\"1.5\"/><circle cx=\"7.5\" cy=\"18.5\" r=\"1.4\"/><circle cx=\"16.5\" cy=\"18.5\" r=\"1.4\"/>", "parking": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4\"/><path d=\"M10 16V8h3.2a2.6 2.6 0 0 1 0 5.2H10\"/>", "bed": "<path d=\"M3 19.5V10\"/><path d=\"M3 15.5h18v4\"/><path d=\"M3 12.5h6.5a3 3 0 0 1 3 3\"/><circle cx=\"6.2\" cy=\"12.2\" r=\"1.4\"/>", "egg": "<circle cx=\"11.5\" cy=\"12.5\" r=\"7\"/><circle cx=\"11.5\" cy=\"12.5\" r=\"2.6\" fill=\"currentColor\" stroke=\"none\"/>", "plane": "<path d=\"M21.5 3.5L3 11l7 2.2L12.2 21z\"/><path d=\"M21.5 3.5L10 13.2\"/>", "cart": "<circle cx=\"9.5\" cy=\"20\" r=\"1.5\"/><circle cx=\"17\" cy=\"20\" r=\"1.5\"/><path d=\"M3 4h2.2L7.5 15h10.3L20 8H6\"/>", "palm": "<path d=\"M12.5 21c0-6 .8-9 2.8-11\"/><path d=\"M15.3 10C12.5 8 9.4 8.6 7.4 10.8c2.8-1 4.8-.2 5.9.9\"/><path d=\"M15.3 10c.8-3 3.6-4.4 6.6-3.6-2.9.2-4.7 2-4.9 4\"/><path d=\"M15.3 10c3-.7 5 .9 6 3-2-1.8-4-2-5.8-1\"/><path d=\"M4.5 21h15\"/>", "waves": "<path d=\"M2 10.5c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 3.5-2 5 0\"/><path d=\"M2 16c2.5-2.5 5-2.5 7.5 0s5 2.5 7.5 0 3.5-2 5 0\"/>", "pizza": "<path d=\"M12 21.5L5 5.5C9.5 3.5 14.5 3.5 19 5.5z\"/><circle cx=\"12\" cy=\"9\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"10.3\" cy=\"13.5\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.7\" cy=\"13.5\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/>", "golf": "<path d=\"M9 21V4l7.5 2.8L9 9.5\"/><ellipse cx=\"12\" cy=\"21\" rx=\"7\" ry=\"1.7\"/>", "fish": "<path d=\"M3.5 12c3-4 8-5 11.5-2.2L20 6l-1.2 6L20 18l-5-3.8C11.5 17 6.5 16 3.5 12z\"/><circle cx=\"8.5\" cy=\"11.3\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "goggles": "<circle cx=\"8\" cy=\"12\" r=\"3.4\"/><circle cx=\"16\" cy=\"12\" r=\"3.4\"/><path d=\"M11.4 12h1.2M4.6 12H2.5M19.4 12h2.1\"/>", "dining": "<path d=\"M8 2.5v19\"/><path d=\"M5 2.5v5a3 3 0 0 0 6 0v-5\"/><path d=\"M17 21.5V2.5c-2.2 1.2-3.5 3.6-3.5 6.5 0 2.2 1.4 3.5 3.5 3.5\"/>", "burger": "<path d=\"M4.5 10a7.5 4.8 0 0 1 15 0z\"/><path d=\"M4.5 13h15\"/><path d=\"M4.5 16h15v1a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 17z\"/>", "pumpkin": "<path d=\"M9 7.5C6 7.5 4 10 4 13.5S6.5 20 12 20s8-3 8-6.5-2-6-5-6c-1 0-2 .3-3 .8-1-.5-2-.8-3-.8z\"/><path d=\"M12 8.3V5.5c0-1 .7-1.8 1.8-2\"/>", "burst": "<path d=\"M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/>", "moon": "<path d=\"M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z\"/>", "castle": "<path d=\"M4.5 21V9.5L7 7l2.5 2.5V12h5V9.5L17 7l2.5 2.5V21\"/><path d=\"M12 6.5V3\"/><path d=\"M12 3h3.5L14 4l1.5 1H12\"/><path d=\"M9.8 21v-3.5a2.2 2.2 0 0 1 4.4 0V21\"/><path d=\"M3 21h18\"/>", "rocket": "<path d=\"M12 2.5c3 2 4.8 5.8 4.8 9.5l-1.8 3.5H9L7.2 12c0-3.7 1.8-7.5 4.8-9.5z\"/><circle cx=\"12\" cy=\"9.5\" r=\"1.8\"/><path d=\"M9 15.5l-2.5 3M15 15.5l2.5 3M10.5 18.5l1.5 3 1.5-3\"/>", "pirate": "<path d=\"M6.5 21.5v-18\"/><path d=\"M6.5 4.5c4-2.2 7.5 2.2 11 0v8c-3.5 2.2-7-2.2-11 0\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17M12 3.5c3.2 3 3.2 14 0 17M12 3.5c-3.2 3-3.2 14 0 17\"/>", "ghost": "<path d=\"M5.5 21V11a6.5 6.5 0 0 1 13 0v10l-2.2-1.9-2.1 1.9-2.2-1.9-2.2 1.9-2.1-1.9z\"/><circle cx=\"9.7\" cy=\"11\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.3\" cy=\"11\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "mushroom": "<path d=\"M4.5 12a7.5 7.5 0 0 1 15 0z\"/><path d=\"M9 12v3.5a3 3 0 0 0 6 0V12\"/><circle cx=\"9\" cy=\"8.2\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.5\" cy=\"7.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "wand": "<path d=\"M4 20L14.5 9.5\"/><path d=\"M18 3v4.5M15.8 5.3h4.5\"/><path d=\"M20 10.5l1.2 1.2M12.5 3l1.2 1.2\"/>", "bag": "<path d=\"M5.5 8h13l-1.2 12.5H6.7z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "gamepad": "<rect x=\"2.5\" y=\"8\" width=\"19\" height=\"9.5\" rx=\"4.7\"/><path d=\"M8 10.8v3.4M6.3 12.5h3.4\"/><circle cx=\"15.5\" cy=\"11.3\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"17.6\" cy=\"13.7\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "shield": "<path d=\"M12 2.5l8 3v6.5c0 4.8-3.4 7.8-8 9.5-4.6-1.7-8-4.7-8-9.5V5.5z\"/><path d=\"M12 7v9M7.8 11h8.4\"/>", "droplet": "<path d=\"M12 3s6.5 7.4 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.4 12 3 12 3z\"/>", "sunset": "<path d=\"M3 19h18\"/><path d=\"M7.5 19a4.5 4.5 0 0 1 9 0\"/><path d=\"M12 8v3.2M5.5 10.5l2 2M18.5 10.5l-2 2\"/>", "mug": "<rect x=\"4.5\" y=\"6\" width=\"10.5\" height=\"13.5\" rx=\"2\"/><path d=\"M15 9.5h2.2a2.6 2.6 0 0 1 0 5.2H15\"/><path d=\"M8 9.5v6.5M12 9.5v6.5\"/>", "snowflake": "<path d=\"M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9\"/>", "paw": "<circle cx=\"7.6\" cy=\"9\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"7.4\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.4\" cy=\"9\" r=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M7.8 16.6c0-2.6 1.9-4.3 4.2-4.3s4.2 1.7 4.2 4.3-1.9 4-4.2 4-4.2-1.4-4.2-4z\"/>", "cocktail": "<path d=\"M4.5 4h15L12 13z\"/><path d=\"M12 13v6.5M8 19.5h8\"/><path d=\"M14.5 4l2.5-2\"/>", "clapper": "<rect x=\"3\" y=\"9.5\" width=\"18\" height=\"10.5\" rx=\"2\"/><path d=\"M3.6 4.5h16.8l.9 5H3z\"/><path d=\"M8.5 4.5l-2 5M13.5 4.5l-2 5M18.5 4.5l-2 5\"/>", "saucer": "<ellipse cx=\"12\" cy=\"13.5\" rx=\"9\" ry=\"3.4\"/><path d=\"M8 11.5c0-3 1.8-4.8 4-4.8s4 1.8 4 4.8\"/><circle cx=\"7\" cy=\"13.7\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"14.6\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"17\" cy=\"13.7\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/>", "star": "<path d=\"M12 2.5l2.8 5.8 6.4.9-4.6 4.4 1.1 6.3L12 17l-5.7 2.9 1.1-6.3L2.8 9.2l6.4-.9z\"/>", "mountain": "<path d=\"M2.5 20l6.8-12.5L14 16l2.8-4.6L21.5 20z\"/>", "tree": "<circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M12 15v6M9 21h6\"/>", "case": "<rect x=\"4\" y=\"7.5\" width=\"16\" height=\"12.5\" rx=\"2\"/><path d=\"M9 7.5V5.3A2.3 2.3 0 0 1 11.3 3h1.4A2.3 2.3 0 0 1 15 5.3v2.2\"/><path d=\"M9 11.5v4.5M15 11.5v4.5\"/>", "pin": "<path d=\"M12 21.5s-7-6.6-7-11.3a7 7 0 0 1 14 0c0 4.7-7 11.3-7 11.3z\"/><circle cx=\"12\" cy=\"10\" r=\"2.6\"/>", "coaster": "<path d=\"M2 20h20\"/><path d=\"M2.5 17C6 7.5 10 5.5 12 9c1.4 2.6-3 4-3 1.2 0-3.8 6.8-5.6 12.5 2.8\"/>", "note": "<rect x=\"3\" y=\"6.5\" width=\"18\" height=\"11\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M6.3 9.5v.01M17.7 14.5v.01\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"8.8\"/><path d=\"M15.5 8.5l-1.9 5.1-5.1 1.9 1.9-5.1z\" fill=\"currentColor\" stroke=\"none\"/>", "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2\"/><path d=\"M3.5 10h17M8.3 3v4M15.7 3v4\"/>", "sparkle": "<path d=\"M12 2.5c1 5 3.8 7.8 8.8 8.8-5 1-7.8 3.8-8.8 8.8-1-5-3.8-7.8-8.8-8.8 5-1 7.8-3.8 8.8-8.8z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2.8M12 18.7v2.8M2.5 12h2.8M18.7 12h2.8M5.3 5.3l2 2M16.7 16.7l2 2M18.7 5.3l-2 2M7.3 16.7l-2 2\"/>"};
+const _M=[["🏒", "hockey"], ["🚗", "car"], ["🅿️", "parking"], ["🏨", "bed"], ["🛌", "bed"], ["🛏️", "bed"], ["🥐", "egg"], ["🥞", "egg"], ["🍳", "egg"], ["✈️", "plane"], ["🛬", "plane"], ["🛒", "cart"], ["🏝️", "palm"], ["🌴", "palm"], ["🌊", "waves"], ["🏄", "waves"], ["🏊", "waves"], ["🍕", "pizza"], ["⛳", "golf"], ["🐬", "fish"], ["🐋", "fish"], ["🐧", "fish"], ["🎣", "fish"], ["🤿", "goggles"], ["🍽️", "dining"], ["🍿", "burger"], ["🍔", "burger"], ["🍗", "burger"], ["🎃", "pumpkin"], ["🎆", "burst"], ["🌙", "moon"], ["🏰", "castle"], ["🚀", "rocket"], ["🏴‍☠️", "pirate"], ["🌋", "globe"], ["🌍", "globe"], ["🌎", "globe"], ["🧛", "ghost"], ["🍄", "mushroom"], ["🪄", "wand"], ["🛍️", "bag"], ["🕹️", "gamepad"], ["🐴", "shield"], ["💦", "droplet"], ["🌅", "sunset"], ["🥨", "mug"], ["⛄", "snowflake"], ["🐯", "paw"], ["🦁", "paw"], ["🐘", "paw"], ["🍹", "cocktail"], ["🎬", "clapper"], ["🛸", "saucer"], ["🤠", "star"], ["⛰️", "mountain"], ["🌳", "tree"], ["🧳", "case"], ["🛄", "case"], ["📍", "pin"], ["🎢", "coaster"]];
+const ICONS={};_M.forEach(([e,k])=>ICONS[e]=IC(_P[k]));
+Object.keys(ICONS).slice().forEach(k=>{const s=k.replace(/\uFE0F/g,'');if(!ICONS[s])ICONS[s]=ICONS[k];});
+const icoFor=e=>ICONS[e]||ICONS[(e||'').replace(/\uFE0F/g,'')]||e;
+const medalSvg=r=>{const c=['','#f2b32c','#aeb8c6','#cd8a4f'][r];
+  return `<svg class="msvg" viewBox="0 0 24 24"><path d="M8 2l2.6 5M16 2l-2.6 5" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="14.5" r="6.8" fill="${c}"/><text x="12" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">${r}</text></svg>`;};
+
+
+/* ============================================================
+   ITINERARY
+   plan item = {t:time, i:emoji, title, note, menu?}
+============================================================ */
+const DAYS=[
+ {id:"09-04",d:"04",m:"Sep",accent:"disney",short:"Send-off & travel",
+  g1:"Leeds Knights send-off, then drive to Manchester",g2:"Overnight at Holiday Inn Manchester Airport",
+  park:null,location:"Home · travel day",
+  plan:[
+    {t:"6:00 pm",i:"🏒",title:"Leeds Knights send-off game",note:"Pre-season clash with the Tilburg Trappers — face-off at 7:00 pm at Elland Road Ice Arena. One last taste of home before Orlando."},
+    {t:"9:30 pm",i:"🚗",title:"Drive to Manchester Airport",note:"Roughly an hour from Leeds — you're driving to the airport tonight, not flying. Tip: fuel up before you set off."},
+    {t:"10:30 pm",i:"🅿️",title:"Drop &amp; Go parking",note:"Meet-and-greet style: hand the car over and walk straight in. Tip: screenshot your booking reference first."},
+    {t:"11:00 pm",i:"🏨",title:"Check in — Holiday Inn Manchester Airport",note:"Early night. Tip: lay out tomorrow's travel clothes and keep passports and boarding passes together."}
+  ],
+  routes:[["Pontefract → Leeds Knights",P.home,P.knights],
+          ["Leeds → Manchester Airport (Drop & Go)",P.knights,P.manAir],
+          ["Airport → Holiday Inn Manchester Airport",P.manAir,P.hiMan]]},
+
+ {id:"09-05",d:"05",m:"Sep",accent:"disney",short:"Fly out & arrive",
+  g1:"Fly to Orlando · 12:10 out, 16:10 in",g2:"Hertz car, big shop, check in to the villa",
+  park:null,location:"Travel · arrival day",
+  plan:[
+    {t:"9:00 am",i:"🥐",title:"Airport breakfast",note:"Fuel up before the long haul across the Atlantic."},
+    {t:"12:10 pm",i:"✈️",title:"Wheels up to Orlando",note:"Around 9 hours in the air; you land 4:10 pm local (Florida is 5 hours behind the UK). Tip: switch your watch to Florida time on take-off to beat the jet lag."},
+    {t:"4:10 pm",i:"🛬",title:"Land at Orlando International (MCO)",note:"Immigration can be slow — have both passports and ESTAs ready to go."},
+    {t:"5:30 pm",i:"🚗",title:"Pick up the Hertz hire car",note:"Buick or similar booked. Tip: photograph the car all the way round before you drive off the lot."},
+    {t:"6:30 pm",i:"🛒",title:"Big first shop — Walmart / Target",note:"Stock the villa: water, breakfast bits, snacks and sun cream. Tip: grab a case of water for the parks."},
+    {t:"8:00 pm",i:"🏝️",title:"Check in — Orange Lake Resort villa",note:"Your two-bed home for the fortnight. Unpack the essentials and crash."}
+  ],
+  routes:[["Orlando Airport → Walmart / Target",P.mco,P.walmart],
+          ["Supermarket → Orange Lake villa",P.walmart,P.villa]]},
+
+ {id:"09-06",d:"06",m:"Sep",accent:"water",short:"Typhoon Lagoon",
+  g1:"Typhoon Lagoon all day",g2:"CiCi's dinner, then Pirate's Cove mini golf",
+  park:"typhoon",location:"Typhoon Lagoon",
+  plan:[
+    {t:"8:30 am",i:"🥞",title:"McDonald's breakfast",note:"Quick and easy before a full day in the water.",menu:MENU.mcd},
+    {t:"10:00 am",i:"🌊",title:"Typhoon Lagoon — rope drop",note:"Disney's tropical-storm water park. Fun fact: the wave pool fires off six-foot swells — you'll hear the horn before each set. Tip: claim a free lounger early, the shady ones go fast."},
+    {t:"1:00 pm",i:"🏝️",title:"Float Castaway Creek",note:"Your top-ranked pick here — drift the whole 2,000-ft lazy river, then hit Miss Adventure Falls and the raft slides."},
+    {t:"6:00 pm",i:"🍕",title:"CiCi's Pizza dinner",note:"Unlimited buffet — easy and cheap after a soggy day.",menu:MENU.cicis},
+    {t:"7:30 pm",i:"⛳",title:"Pirate's Cove mini golf",note:"A colourful pirate-themed course and an I-Drive classic. Tip: play the tougher 'Captain's' course if you fancy a proper contest."}
+  ],
+  routes:[["Villa → McDonald's",P.villa,P.mcd],["McDonald's → Typhoon Lagoon",P.mcd,P.typhoon],
+          ["Typhoon Lagoon → CiCi's Pizza",P.typhoon,P.cicis],["CiCi's → Pirate's Cove Golf",P.cicis,P.piratescove],
+          ["Pirate's Cove → Villa",P.piratescove,P.villa]]},
+
+ {id:"09-07",d:"07",m:"Sep",accent:"water",short:"Discovery Cove",
+  g1:"Whole day at Discovery Cove",g2:"Dinner at an Orange Lake restaurant",
+  park:"discovery",location:"Discovery Cove",
+  plan:[
+    {t:"8:30 am",i:"🐬",title:"Arrive at Discovery Cove",note:"Reservation-only and all-inclusive — check in at the front desk. Tip: get there for opening to claim a good beach cabana."},
+    {t:"10:00 am",i:"🤿",title:"Snorkel the Grand Reef",note:"Swim among rays and thousands of tropical fish. Fun fact: the free-flight aviary lets you hand-feed exotic birds — walk through the waterfall to reach it."},
+    {t:"12:30 pm",i:"🍽️",title:"Lunch (included)",note:"Food, snacks and drinks are all covered here — make the most of it."},
+    {t:"2:00 pm",i:"🌊",title:"Drift the Wind-Away River",note:"A warm river winding past the aviary and hidden beaches. Pure relaxation."},
+    {t:"7:00 pm",i:"🍽️",title:"Dinner at an Orange Lake restaurant",note:"Stay on-resort tonight and keep it easy.",menu:MENU.orangelake}
+  ],
+  routes:[["Villa → Discovery Cove",P.villa,P.discovery],["Discovery Cove → Villa",P.discovery,P.villa]]},
+
+ {id:"09-08",d:"08",m:"Sep",accent:"mk",short:"Halloween Party",
+  g1:"Mickey's Not-So-Scary Halloween Party",g2:"Magic Kingdom after-hours, right till it closes",
+  park:"magicKingdom",location:"Magic Kingdom · Halloween Party",
+  plan:[
+    {t:"9:30 am",i:"🏝️",title:"Slow morning by the pool",note:"No rush at all — you're saving your energy for a very late night."},
+    {t:"3:00 pm",i:"🍿",title:"Head to Magic Kingdom early",note:"Arrive about an hour before the party. Tip: your party wristband is handed out inside — grab it plus a trick-or-treat trail map."},
+    {t:"4:00 pm",i:"🎃",title:"Mickey's Not-So-Scary Halloween Party",note:"A separately-ticketed after-hours event. Fun fact: the 'Boo-To-You' parade opens with the Headless Horseman galloping down Main Street. Tip: rides walk on while everyone watches the parade and fireworks."},
+    {t:"7:00 pm",i:"🍔",title:"Quick-service dinner in the park",note:"Grab something fast between shows.",menu:MENU.mkqs},
+    {t:"8:15 pm",i:"🎆",title:"Hocus Pocus show + party fireworks",note:"The Sanderson Sisters take the castle stage, followed by the party-exclusive fireworks — one of the best shows Disney puts on all year."},
+    {t:"12:00 am",i:"🌙",title:"Stay till it closes",note:"The party runs late and stays quiet — ride your favourites twice with barely a queue."}
+  ],
+  routes:[["Villa → Magic Kingdom",P.villa,P.mk],["Magic Kingdom → Villa",P.mk,P.villa]]},
+
+ {id:"09-09",d:"09",m:"Sep",accent:"mk",short:"Magic Kingdom",
+  g1:"Magic Kingdom — full day",g2:"Rope drop to fireworks, at your own pace",
+  park:"magicKingdom",location:"Magic Kingdom",
+  plan:[
+    {t:"8:00 am",i:"🍳",title:"Golden Corral breakfast",note:"Load up at the buffet — it's a long day ahead.",menu:MENU.goldencorral},
+    {t:"9:00 am",i:"🏰",title:"Rope drop Magic Kingdom",note:"Fun fact: Cinderella Castle stands 189 ft and uses forced perspective to look even taller. Tip: sprint to Seven Dwarfs Mine Train or Space Mountain first — they build the longest lines."},
+    {t:"10:00 am",i:"🚀",title:"Tomorrowland power hour",note:"Space Mountain, Buzz Lightyear and the PeopleMover — three of your very top picks are right here together."},
+    {t:"1:00 pm",i:"🍗",title:"Lunch and a slow wander",note:"Take it easy through Adventureland and Liberty Square in the afternoon heat."},
+    {t:"4:00 pm",i:"🏴‍☠️",title:"Pirates, Haunted Mansion &amp; Big Thunder",note:"Fun fact: the Haunted Mansion is home to 999 happy haunts… and there's always room for one more."},
+    {t:"8:00 pm",i:"🎆",title:"Fireworks over the castle",note:"End on the nighttime spectacular. Tip: the hub or the bridge to Tomorrowland gives a great view with an easy exit afterwards."}
+  ],
+  routes:[["Villa → Golden Corral",P.villa,P.goldencorral],["Golden Corral → Magic Kingdom",P.goldencorral,P.mk],
+          ["Magic Kingdom → Villa",P.mk,P.villa]]},
+
+ {id:"09-10",d:"10",m:"Sep",accent:"epic",short:"Epic Universe",
+  g1:"Epic Universe, open to close",g2:"Express Passes · quick-service meals",
+  park:"epicUniverse",location:"Epic Universe",
+  plan:[
+    {t:"8:00 am",i:"🚗",title:"Early start for Epic Universe",note:"Universal's brand-new third gate. Tip: with your Express Passes you can skip the standby lines all day — so pace yourselves and enjoy the theming."},
+    {t:"9:00 am",i:"🌋",title:"Rope drop — Celestial Park",note:"Fun fact: Epic Universe opened in 2025 with five worlds arranged around a central hub of gardens, fountains and a hidden coaster."},
+    {t:"10:00 am",i:"🧛",title:"Dark Universe — Monsters Unchained",note:"Your joint number one here. Follow it with Curse of the Werewolf right next door."},
+    {t:"12:30 pm",i:"🍔",title:"Quick-service lunch",note:"Refuel in one of the themed lands.",menu:MENU.epicdining},
+    {t:"2:00 pm",i:"🍄",title:"Super Nintendo World",note:"Fun fact: your Power-Up Band lets you punch blocks and collect real coins around the land. Mario Kart: Bowser's Challenge is the headliner."},
+    {t:"4:00 pm",i:"🪄",title:"Ministry of Magic",note:"Battle at the Ministry, set in a 1920s wizarding Paris. Tip: the Butterbeer here is a must."},
+    {t:"8:00 pm",i:"🎆",title:"Stay to close",note:"You've got Express — squeeze in repeat rides on the big coasters after dark."}
+  ],
+  routes:[["Villa → Epic Universe",P.villa,P.epic],["Epic Universe → Villa",P.epic,P.villa]]},
+
+ {id:"09-11",d:"11",m:"Sep",accent:"disney",short:"Shopping & Medieval Times",
+  g1:"Shopping day + Dave &amp; Buster's",g2:"Medieval Times dinner show to finish",
+  park:null,location:"Shopping &amp; entertainment",
+  plan:[
+    {t:"10:00 am",i:"🎣",title:"Bass Pro Shops",note:"A giant outdoor store that's an attraction in itself — huge aquariums and displays inside."},
+    {t:"11:30 am",i:"🛍️",title:"Five Below &amp; Dollar Tree",note:"Cheap-and-cheerful souvenirs, sweets and villa snacks."},
+    {t:"12:30 pm",i:"🏰",title:"Disney Character Warehouse",note:"Fun fact: this outlet sells genuine Disney park merch at big discounts. Tip: go in with a list — the stock changes daily and it's a maze."},
+    {t:"2:00 pm",i:"🛒",title:"Target / Walmart top-up",note:"Restock villa essentials and anything running low."},
+    {t:"4:00 pm",i:"🕹️",title:"Dave &amp; Buster's",note:"Arcade plus food and drinks. Tip: load one Power Card between you to save money.",menu:MENU.db},
+    {t:"7:00 pm",i:"🐴",title:"Medieval Times dinner &amp; tournament",note:"Pre-paid. Fun fact: you eat a four-course feast with your hands while knights joust on horseback. Tip: cheer loud for your section's knight.",menu:MENU.medieval}
+  ],
+  routes:[["Villa → Bass Pro Shops",P.villa,P.basspro],["Bass Pro → Five Below / Dollar Tree",P.basspro,P.fivebelow],
+          ["Five Below → Character Warehouse",P.fivebelow,P.charwarehouse],["Character Warehouse → Target/Walmart",P.charwarehouse,P.walmart],
+          ["Target/Walmart → Dave & Buster's",P.walmart,P.db],["Dave & Buster's → Medieval Times",P.db,P.medieval],
+          ["Medieval Times → Villa",P.medieval,P.villa]]},
+
+ {id:"09-12",d:"12",m:"Sep",accent:"sw",short:"SeaWorld",
+  g1:"SeaWorld all day",g2:"All-day dining pass",
+  park:"seaWorld",location:"SeaWorld",
+  plan:[
+    {t:"9:00 am",i:"🐋",title:"SeaWorld — opening",note:"Tip: your all-day dining pass covers a meal roughly every 90 minutes — plan the day around using it well."},
+    {t:"10:00 am",i:"🏄",title:"Pipeline &amp; Mako",note:"Fun fact: Mako is Orlando's tallest, fastest and longest coaster — a 200-ft hypercoaster. Pipeline is the world's first stand-up 'surf' coaster."},
+    {t:"12:30 pm",i:"🍽️",title:"Lunch on the dining pass",note:"Swing by Voyager's or Seaport — it's already paid for.",menu:MENU.seaworld},
+    {t:"2:00 pm",i:"🐧",title:"Penguins, rays &amp; the reef",note:"Cool off in the animal habitats between coaster laps."},
+    {t:"4:00 pm",i:"💦",title:"Infinity Falls &amp; Ice Breaker",note:"Get thoroughly soaked, then dry off on the Sky Tower with a view over the park."},
+    {t:"7:00 pm",i:"🌅",title:"Evening show or last coasters",note:"Stay for a show as the park quietens and the queues drop."}
+  ],
+  routes:[["Villa → SeaWorld",P.villa,P.seaworld],["SeaWorld → Villa",P.seaworld,P.villa]]},
+
+ {id:"09-13",d:"13",m:"Sep",accent:"epcot",short:"Epcot",
+  g1:"Epcot — all day",g2:"Future World rides + World Showcase",
+  park:"epcot",location:"Epcot",
+  plan:[
+    {t:"9:00 am",i:"🌍",title:"Rope drop Epcot",note:"Fun fact: Spaceship Earth — the giant 'golf ball' — is a full geodesic sphere, 180 ft across. Tip: head for Guardians: Cosmic Rewind first, or grab a virtual queue the moment you're in."},
+    {t:"10:00 am",i:"🚀",title:"Cosmic Rewind &amp; Test Track",note:"Your two top-ranked rides here. Fun fact: Cosmic Rewind is one of the world's few reverse-launch coasters, and it spins to face the action."},
+    {t:"12:00 pm",i:"🥨",title:"Biergarten lunch — 12:00 (reserved)",note:"A Bavarian buffet in the Germany pavilion with a live oompah band. Your table is booked.",menu:MENU.biergarten},
+    {t:"2:00 pm",i:"🌎",title:"Loop the World Showcase",note:"Eleven countries around the lagoon. Tip: snack your way round — Karamell-Küche in Germany and the School Bread in Norway are favourites."},
+    {t:"6:00 pm",i:"🍕",title:"Pizza at the villa — or Olive Garden",note:"Your call: order in and relax by the pool, or drive out for a proper sit-down.",menu:MENU.olive}
+  ],
+  routes:[["Villa → Epcot",P.villa,P.epcot],["Epcot → Olive Garden (optional)",P.epcot,P.olive],
+          ["Epcot / Olive Garden → Villa",P.olive,P.villa]]},
+
+ {id:"09-14",d:"14",m:"Sep",accent:"water",short:"Blizzard Beach & Topgolf",
+  g1:"Bob Evans breakfast, then Blizzard Beach",g2:"Evening at Topgolf with dinner",
+  park:"blizzard",location:"Blizzard Beach",
+  plan:[
+    {t:"8:30 am",i:"🥞",title:"Bob Evans breakfast",note:"A proper American farmhouse breakfast to start the day.",menu:MENU.bobevans},
+    {t:"10:00 am",i:"⛄",title:"Blizzard Beach — opening",note:"Fun fact: it's themed as a melting alpine ski resort — the chairlift really carries you up the 'mountain', and Summit Plummet is one of the world's tallest free-fall slides."},
+    {t:"1:00 pm",i:"🌊",title:"Cross Country Creek + Melt-Away Bay",note:"Your top water picks — float the lazy river, then ride the waves in the melting-snow pool."},
+    {t:"5:00 pm",i:"⛳",title:"Topgolf evening + dinner",note:"Climate-controlled hitting bays with food and drinks brought to you. Tip: book a bay ahead — evenings fill up fast.",menu:MENU.topgolf}
+  ],
+  routes:[["Villa → Bob Evans",P.villa,P.bobevans],["Bob Evans → Blizzard Beach",P.bobevans,P.blizzard],
+          ["Blizzard Beach → Topgolf",P.blizzard,P.topgolf],["Topgolf → Villa",P.topgolf,P.villa]]},
+
+ {id:"09-15",d:"15",m:"Sep",accent:"busch",short:"Busch Gardens",
+  g1:"Busch Gardens all day (Tampa)",g2:"All-day dining pass · food on the drive back",
+  park:"buschGardens",location:"Busch Gardens",
+  plan:[
+    {t:"8:00 am",i:"🚗",title:"Drive to Tampa",note:"About 75 minutes each way. Tip: leave early to beat both the heat and the queues."},
+    {t:"9:00 am",i:"🐯",title:"Busch Gardens — opening",note:"Fun fact: it's a full zoo and coaster park in one — Iron Gwazi is North America's tallest hybrid coaster, and your top pick Tigris is a triple-launch."},
+    {t:"12:30 pm",i:"🍽️",title:"Lunch on the dining pass",note:"Zambia Smokehouse is the pick — it's all included with your all-day pass.",menu:MENU.busch},
+    {t:"2:00 pm",i:"🦁",title:"Serengeti safari &amp; animals",note:"See the plains and the big cats between coaster laps."},
+    {t:"5:30 pm",i:"🍗",title:"Chick-fil-A on the drive back",note:"Grab dinner on the road home to Kissimmee.",menu:MENU.chickfila}
+  ],
+  routes:[["Villa → Busch Gardens (Tampa)",P.villa,P.busch],["Busch Gardens → Chick-fil-A (drive back)",P.busch,P.chickfila],
+          ["Chick-fil-A → Villa",P.chickfila,P.villa]]},
+
+ {id:"09-16",d:"16",m:"Sep",accent:"disney",short:"Disney Springs",
+  g1:"Disney Springs",g2:"Lie-in, Rainforest Cafe &amp; the shops",
+  park:"springs",location:"Disney Springs",
+  plan:[
+    {t:"10:00 am",i:"🛌",title:"Lie-in and slow start",note:"You've earned it — you're past the half-way point of the marathon."},
+    {t:"12:30 pm",i:"🌴",title:"Rainforest Cafe lunch (reserved)",note:"Your table is booked. Fun fact: the restaurant 'thunderstorms' every twenty minutes, complete with animatronic animals."},
+    {t:"2:00 pm",i:"🛍️",title:"Wander Disney Springs",note:"Free to enter — World of Disney here is the largest Disney store on earth. Tip: grab a Gideon's Bakehouse cookie, they're enormous."},
+    {t:"4:00 pm",i:"🏊",title:"Back to the villa for the pools",note:"Cool off and recharge in the afternoon."},
+    {t:"7:30 pm",i:"🍹",title:"Senor Frog's for dinner",note:"A lively, colourful Mexican spot on I-Drive — loud, fun and full of character.",menu:MENU.frogs}
+  ],
+  routes:[["Villa → Disney Springs",P.villa,P.springs],["Disney Springs → Villa",P.springs,P.villa],
+          ["Villa → Senor Frog's",P.villa,P.frogs],["Senor Frog's → Villa",P.frogs,P.villa]]},
+
+ {id:"09-17",d:"17",m:"Sep",accent:"hs",short:"Hollywood Studios",
+  g1:"Hollywood Studios",g2:"Galaxy's Edge, then Fantasmic",
+  park:"hollywood",location:"Hollywood Studios",
+  plan:[
+    {t:"8:00 am",i:"🍳",title:"Denny's breakfast",note:"Classic diner start before a big park day.",menu:MENU.dennys},
+    {t:"9:00 am",i:"🎬",title:"Rope drop Hollywood Studios",note:"Tip: head straight for Rise of the Resistance or Slinky Dog Dash first — they build the two longest lines by far."},
+    {t:"10:00 am",i:"🛸",title:"Star Wars: Galaxy's Edge",note:"Fun fact: Rise of the Resistance is one of the most elaborate rides ever built, opening with a full-size Star Destroyer hangar. Then fly the Millennium Falcon on Smugglers Run."},
+    {t:"1:00 pm",i:"🤠",title:"Toy Story Land + Tower of Terror",note:"Your number one and two picks here. Fun fact: the Tower drops you in a randomised sequence, so no two rides are ever the same."},
+    {t:"6:30 pm",i:"🚗",title:"Sci-Fi Dine-In dinner (reserved)",note:"Eat in a classic convertible under a starry drive-in sky while B-movie clips play. Booked in.",menu:MENU.scifi},
+    {t:"8:30 pm",i:"🎆",title:"Fantasmic! — reserved seating",note:"Mickey takes on the villains with water, fire and fireworks. Tip: your reserved seats mean no queuing for hours beforehand."}
+  ],
+  routes:[["Villa → Denny's",P.villa,P.dennys],["Denny's → Hollywood Studios",P.dennys,P.hs],
+          ["Hollywood Studios → Villa",P.hs,P.villa]]},
+
+ {id:"09-18",d:"18",m:"Sep",accent:"ak",short:"Animal Kingdom",
+  g1:"Animal Kingdom",g2:"Everest, safaris &amp; Pandora",
+  park:"animalKingdom",location:"Animal Kingdom",
+  plan:[
+    {t:"8:00 am",i:"🥞",title:"IHOP breakfast",note:"Pancakes before the animals.",menu:MENU.ihop},
+    {t:"9:00 am",i:"🐘",title:"Rope drop Animal Kingdom",note:"Tip: do Flight of Passage or Kilimanjaro Safaris first — the animals are most active (and the lines shortest) early in the morning."},
+    {t:"10:00 am",i:"⛰️",title:"Expedition Everest",note:"Your joint number one. Fun fact: the Yeti was one of the most complex animatronics Disney ever built, hidden inside a hollow mountain."},
+    {t:"12:00 pm",i:"🦁",title:"Safari + Pandora",note:"Fun fact: Pandora's floating mountains are held up by hidden steel cores, and the whole land glows bioluminescent after dark."},
+    {t:"4:00 pm",i:"🌳",title:"Shows &amp; jungle trails",note:"Festival of the Lion King and the walking treks — several of your higher-ranked picks live here."},
+    {t:"6:30 pm",i:"🍽️",title:"Cheddar's dinner",note:"A relaxed scratch-kitchen sit-down to round off the last big park day.",menu:MENU.cheddars}
+  ],
+  routes:[["Villa → IHOP",P.villa,P.ihop],["IHOP → Animal Kingdom",P.ihop,P.animal],
+          ["Animal Kingdom → Cheddar's",P.animal,P.cheddars],["Cheddar's → Villa",P.cheddars,P.villa]]},
+
+ {id:"09-19",d:"19",m:"Sep",accent:"disney",short:"Fly home",
+  g1:"Villa morning, check out, last shops",g2:"Fly home · 8:30 pm",
+  park:null,location:"Departure day",
+  plan:[
+    {t:"9:00 am",i:"🧳",title:"Pack up and check out",note:"Tip: weigh the cases with a luggage scale before you leave — two weeks of merch adds up fast."},
+    {t:"11:00 am",i:"🛍️",title:"One last shop",note:"Final souvenirs and gifts to bring home."},
+    {t:"2:00 pm",i:"🚗",title:"Return the hire car at MCO",note:"Fill the tank near the airport first. Tip: photograph the car again on return so there are no surprises."},
+    {t:"5:00 pm",i:"🛄",title:"Check in for the flight home",note:"Departs 8:30 pm. Last chance for duty-free and spending down the dollars."},
+    {t:"8:30 pm",i:"🌙",title:"Wheels up — home",note:"Overnight flight; you land back in the UK the next morning. Sleep if you can."}
+  ],
+  routes:[["Villa → shops",P.villa,P.charwarehouse],["Shops → Orlando Airport",P.charwarehouse,P.mco]]}
+];
+
+/* derive a dining list from plan items that have a menu (used by the quiz) */
+DAYS.forEach(d=>{ d.dining=d.plan.filter(it=>it.menu).map(it=>[it.title,it.note,it.menu]); });
+
+/* ============================================================
+   RIDE RANKINGS  (E=Ebony, J=Jack · order = priority)
+============================================================ */
+const PARKS={
+ magicKingdom:{name:"Magic Kingdom",accent:"mk",rides:[
+   {n:"Space Mountain",e:10,j:10,t:20,medal:1},
+   {n:"Buzz Lightyear's Space Ranger Spin",e:10,j:10,t:20,medal:1},
+   {n:"Big Thunder Mountain",e:10,j:9,t:19,medal:2},
+   {n:"Seven Dwarfs Mine Train",e:10,j:9,t:19,medal:2},
+   {n:"TRON Lightcycle / Run",e:9,j:9,t:18,medal:3},
+   {n:"Haunted Mansion",e:9,j:8,t:17},
+   {n:"Tomorrowland PeopleMover",e:9,j:8,t:17},
+   {n:"Pirates of the Caribbean",e:8,j:8,t:16},
+   {n:"Mad Tea Party",e:7,j:8,t:15},
+   {n:"Jungle Cruise",e:8,j:6,t:14},
+   {n:"The Little Mermaid",e:7,j:7,t:14},
+   {n:"Tiana's Bayou Adventure",e:6,j:7,t:13},
+   {n:"Dumbo the Flying Elephant",e:6,j:6,t:12},
+   {n:"Walt Disney World Railroad",e:5,j:5,t:10},
+   {n:"it's a small world",e:10,j:5,t:15},
+   {n:"Aladdin's Magic Carpets",e:6,j:4,t:10},
+   {n:"Mickey's PhilharMagic",e:4,j:6,t:10},
+   {n:"Winnie the Pooh",e:3,j:6,t:9},
+   {n:"Tomorrowland Speedway",e:2,j:4,t:6},
+   {n:"Swiss Family Treehouse",e:2,j:4,t:6},
+   {n:"Enchanted Tiki Room",e:4,j:2,t:6},
+   {n:"The Barnstormer",e:3,j:3,t:6},
+   {n:"Peter Pan's Flight",e:2,j:2,t:4},
+   {n:"Country Bear Jamboree",e:2,j:3,t:5},
+   {n:"Prince Charming Regal Carrousel",e:2,j:2,t:4},
+   {n:"Astro Orbiter",e:1,j:1,t:2}
+ ]},
+ epcot:{name:"Epcot",accent:"epcot",rides:[
+   {n:"Guardians of the Galaxy: Cosmic Rewind",e:10,j:10,t:20,medal:1},
+   {n:"Living with the Land",e:10,j:9,t:19,medal:2},
+   {n:"Spaceship Earth",e:10,j:8,t:18,medal:3},
+   {n:"Soarin' Around the World",e:9,j:9,t:18,medal:3},
+   {n:"Test Track",e:9,j:9,t:18,medal:3},
+   {n:"Remy's Ratatouille Adventure",e:8,j:8,t:16},
+   {n:"Mission: SPACE (Orange)",e:8,j:6,t:14},
+   {n:"Frozen Ever After",e:5,j:7,t:12},
+   {n:"The Seas with Nemo & Friends",e:6,j:5,t:11},
+   {n:"Gran Fiesta Tour",e:5,j:6,t:11},
+   {n:"Mission: SPACE (Green)",e:4,j:4,t:8},
+   {n:"Journey Into Imagination (Figment)",e:4,j:3,t:7},
+   {n:"Reflections of China",e:3,j:2,t:5},
+   {n:"Canada Far and Wide (360°)",e:3,j:2,t:5},
+   {n:"Turtle Talk with Crush",e:1,j:1,t:2}
+ ]},
+ hollywood:{name:"Hollywood Studios",accent:"hs",rides:[
+   {n:"The Twilight Zone Tower of Terror",e:10,j:10,t:20,medal:1},
+   {n:"Toy Story Mania!",e:10,j:9,t:19,medal:2},
+   {n:"Mickey & Minnie's Runaway Railway",e:8,j:10,t:18,medal:3},
+   {n:"Slinky Dog Dash",e:7,j:9,t:16},
+   {n:"Star Wars: Rise of the Resistance",e:7,j:8,t:15},
+   {n:"Rock 'n' Roller Coaster",e:9,j:5,t:14},
+   {n:"Millennium Falcon: Smugglers Run",e:7,j:6,t:13},
+   {n:"Alien Swirling Saucers",e:5,j:6,t:11},
+   {n:"Star Tours",e:4,j:2,t:6}
+ ]},
+ animalKingdom:{name:"Animal Kingdom",accent:"ak",rides:[
+   {n:"Expedition Everest",e:10,j:10,t:20,medal:1},
+   {n:"Festival of the Lion King",e:10,j:8,t:18,medal:2},
+   {n:"Wildlife Express Train",e:8,j:9,t:17,medal:3},
+   {n:"Kilimanjaro Safaris",e:9,j:7,t:16},
+   {n:"Kali River Rapids",e:6,j:9,t:15},
+   {n:"Maharajah Jungle Trek",e:6,j:8,t:14},
+   {n:"Na'vi River Journey",e:7,j:6,t:13},
+   {n:"Finding Nemo: The Big Blue... and Beyond!",e:7,j:6,t:13},
+   {n:"Feathered Friends in Flight",e:5,j:7,t:12},
+   {n:"Avatar Flight of Passage",e:6,j:4,t:10},
+   {n:"TriceraTop Spin",e:6,j:4,t:10},
+   {n:"Winged Encounters",e:5,j:5,t:10},
+   {n:"Zootopia: Better Zoogether!",e:4,j:4,t:8},
+   {n:"Gorilla Falls Exploration Trail",e:2,j:6,t:8},
+   {n:"The Oasis Exhibits",e:4,j:3,t:7},
+   {n:"Conservation Station",e:2,j:3,t:5},
+   {n:"Discovery Island Trails",e:2,j:2,t:4}
+ ]},
+ epicUniverse:{name:"Epic Universe",accent:"epic",rides:[
+   {n:"Monsters Unchained",e:10,j:10,t:20,medal:1},
+   {n:"Hiccup's Wing Gliders",e:9,j:9,t:18,medal:2},
+   {n:"Mine-Cart Madness",e:8,j:7,t:15,medal:3},
+   {n:"Curse of the Werewolf",e:7,j:7,t:14},
+   {n:"Battle at the Ministry",e:6,j:8,t:14},
+   {n:"Stardust Racers",e:8,j:5,t:13},
+   {n:"Mario Kart: Bowser's Challenge",e:5,j:8,t:13},
+   {n:"Yoshi's Adventure",e:9,j:4,t:13},
+   {n:"Constellation Carousel",e:7,j:5,t:12},
+   {n:"Dragon Racer's Rally",e:6,j:4,t:10},
+   {n:"Le Cirque Arcanus",e:4,j:4,t:8},
+   {n:"The Untrainable Dragon",e:4,j:3,t:7},
+   {n:"Astronomica",e:1,j:1,t:2}
+ ]},
+ seaWorld:{name:"SeaWorld",accent:"sw",rides:[
+   {n:"Pipeline: The Surf Coaster",e:10,j:10,t:20,medal:1},
+   {n:"Manta",e:10,j:8,t:18,medal:2},
+   {n:"Infinity Falls",e:8,j:9,t:17,medal:3},
+   {n:"Ice Breaker",e:7,j:9,t:16},
+   {n:"Kraken",e:9,j:7,t:16},
+   {n:"Expedition Odyssey",e:7,j:9,t:16},
+   {n:"Mako",e:6,j:8,t:14},
+   {n:"Sea Lion High show",e:7,j:6,t:13},
+   {n:"Penguin Trek",e:6,j:7,t:13},
+   {n:"Sea Quest",e:8,j:5,t:13},
+   {n:"Journey to Atlantis",e:5,j:7,t:12},
+   {n:"Sky Tower",e:4,j:4,t:8},
+   {n:"Orca Encounter",e:3,j:4,t:7},
+   {n:"Dolphin Days show",e:3,j:2,t:5},
+   {n:"Flamingo Paddle Boats",e:2,j:2,t:4}
+ ]},
+ buschGardens:{name:"Busch Gardens",accent:"busch",rides:[
+   {n:"Tigris",e:10,j:10,t:20,medal:1},
+   {n:"Serengeti Flyer",e:10,j:8,t:18,medal:2},
+   {n:"Montu",e:9,j:9,t:18,medal:2},
+   {n:"Cheetah Hunt",e:8,j:7,t:15,medal:3},
+   {n:"SheiKra",e:7,j:8,t:15,medal:3},
+   {n:"Kumba",e:7,j:7,t:14},
+   {n:"Cobra's Curse",e:8,j:6,t:14},
+   {n:"Serengeti Express Railway",e:7,j:7,t:14},
+   {n:"Falcon's Fury",e:8,j:6,t:14},
+   {n:"Congo River Rapids",e:5,j:9,t:14},
+   {n:"Sky Ride",e:7,j:6,t:13},
+   {n:"Phoenix Rising",e:4,j:7,t:11},
+   {n:"Iron Gwazi",e:6,j:5,t:11},
+   {n:"Rhythm of Nature show",e:5,j:3,t:8},
+   {n:"Cirque Electric show",e:2,j:5,t:7},
+   {n:"Wild Skies drone show",e:3,j:4,t:7},
+   {n:"Ubanga-Banga Bumper Cars",e:2,j:3,t:5}
+ ]},
+ typhoon:{name:"Typhoon Lagoon",accent:"water",rides:[
+   {n:"Castaway Creek (lazy river)",e:10,j:10,t:20,medal:1},
+   {n:"Surf Pool",e:9,j:9,t:18,medal:2},
+   {n:"Gangplank Falls",e:8,j:9,t:17,medal:3},
+   {n:"Miss Adventure Falls",e:9,j:8,t:17,medal:3},
+   {n:"Crush 'n' Gusher — Coconut Cruiser",e:7,j:8,t:15},
+   {n:"Crush 'n' Gusher — Pineapple Plunger",e:7,j:7,t:14},
+   {n:"Crush 'n' Gusher — Banana Blaster",e:7,j:6,t:13},
+   {n:"Keelhaul Falls",e:5,j:7,t:12},
+   {n:"Mayday Falls",e:6,j:6,t:12},
+   {n:"Storm Slides — Jib Jammer",e:6,j:5,t:11},
+   {n:"Storm Slides — Rudder Buster",e:6,j:4,t:10},
+   {n:"Storm Slides — Stern Burner",e:6,j:3,t:9},
+   {n:"Mountain Trail",e:2,j:2,t:4},
+   {n:"Humunga Kowabunga",e:1,j:1,t:2}
+ ]},
+ blizzard:{name:"Blizzard Beach",accent:"water",rides:[
+   {n:"Cross Country Creek (lazy river)",e:8,j:10,t:18,medal:1},
+   {n:"Teamboat Springs",e:10,j:7,t:17,medal:2},
+   {n:"Melt-Away Bay (wave pool)",e:8,j:9,t:17,medal:2},
+   {n:"Chairlift",e:9,j:8,t:17,medal:2},
+   {n:"Runoff Rapids — slide 2",e:8,j:9,t:17,medal:2},
+   {n:"Runoff Rapids — slide 1",e:7,j:8,t:15,medal:3},
+   {n:"Runoff Rapids — slide 3",e:7,j:7,t:14},
+   {n:"Snow Stormers",e:7,j:5,t:12},
+   {n:"Downhill Double Dipper",e:6,j:6,t:12},
+   {n:"Toboggan Racers",e:5,j:4,t:9},
+   {n:"Slush Gusher",e:1,j:1,t:2},
+   {n:"Summit Plummet",e:1,j:1,t:2}
+ ]}
+};
+
+const DAY_PARK_KEY={magicKingdom:"magicKingdom",epcot:"epcot",hollywood:"hollywood",
+ animalKingdom:"animalKingdom",epicUniverse:"epicUniverse",seaWorld:"seaWorld",
+ buschGardens:"buschGardens",typhoon:"typhoon",blizzard:"blizzard"};
+
+/* snack ideas per park for the quiz */
+const SNACKS={
+ magicKingdom:{n:"Aloha Isle — Dole Whip",s:"Adventureland classic. A churro cart is never far either."},
+ epcot:{n:"Karamell-Küche or Kringla Bakeri",s:"Work your way round World Showcase — Germany's caramel or Norway's School Bread."},
+ hollywood:{n:"Docking Bay 7 / Ronto Roasters",s:"A Ronto Wrap in Galaxy's Edge, or popcorn on the way to a show."},
+ animalKingdom:{n:"Terra Treats / Dawa Bar",s:"Grab a pretzel or a cold drink near Africa."},
+ epicUniverse:{n:"Butterbeer (Ministry / Dark Universe)",s:"Plus themed snacks around each land — you've got Express, so wander."},
+ seaWorld:{n:"Use your all-day dining pass",s:"Swing by Voyager's or Seaport — it's already paid for."},
+ buschGardens:{n:"Use your all-day dining pass",s:"Zambia Smokehouse is the pick — included with your pass."},
+ typhoon:{n:"Happy Landings ice cream",s:"Or Leaning Palms for something quick between slides."},
+ blizzard:{n:"I.C. Expeditions mini-donuts",s:"Or Lottawatta Lodge for a proper counter meal."},
+ discovery:{n:"Laguna Grill",s:"All-inclusive — food and drinks are covered at Discovery Cove."}
+};
+/* non-park day suggestions */
+const DAY_SUGGEST={
+ "09-04":"Enjoy the Knights send-off — grab a drink and soak it up before the early night.",
+ "09-05":"Arrival day — get the essentials shop done, then settle into the villa and rest up for the parks.",
+ "09-07":"You're at Discovery Cove — float the lazy river, snorkel the reef, and use the all-inclusive food.",
+ "09-11":"Shopping day — hit Character Warehouse for the best merch deals, then Dave & Buster's for a play.",
+ "09-16":"Wander Disney Springs after Rainforest Cafe, or head back for pool time before Senor Frog's.",
+ "09-19":"Last morning — squeeze in the final shops, then it's off to the airport for the 20:30 flight."
+};
+
+/* ============================================================
+   COUNTDOWN
+============================================================ */
+const TARGET=new Date("2026-09-04T19:00:00+01:00"); // 7pm UK, Knights face-off
+function todayTripDay(){
+  const now=new Date();
+  for(let i=0;i<DAYS.length;i++){
+    const d=DAYS[i];
+    const start=new Date("2026-"+d.id+"T00:00:00-04:00");
+    const end=new Date("2026-"+d.id+"T23:59:59-04:00");
+    if(now>=start&&now<=end)return {idx:i,day:d};
+  }
+  return null;
+}
+function renderCountdown(){
+  const mount=document.getElementById('cdMount');
+  const now=new Date();
+  if(now>=TARGET){
+    const t=todayTripDay();
+    if(t){
+      mount.innerHTML=`<div class="today-banner" data-goday="${t.idx}">
+        <div class="tb-k">Today · Day ${t.idx+1} of your adventure</div>
+        <div class="tb-t">${t.day.location}</div>
+        <div class="tb-s">${t.day.g1} — tap for the full timeline</div></div>`;
+      mount.querySelector('[data-goday]').onclick=()=>openDay(t.idx);
+    } else {
+      mount.innerHTML=`<div class="today-banner"><div class="tb-k">The adventure has begun ✦</div>
+        <div class="tb-t">Have the best time</div>
+        <div class="tb-s">Your trip runs 4–19 September — check the day-by-day guide.</div></div>`;
+    }
+    return;
+  }
+  const diff=TARGET-now;
+  const dd=Math.floor(diff/86400000);
+  const hh=Math.floor(diff%86400000/3600000);
+  const mm=Math.floor(diff%3600000/60000);
+  const ss=Math.floor(diff%60000/1000);
+  mount.innerHTML=`
+    <div class="countdown">
+      ${cdBox(dd,'Days')}${cdBox(hh,'Hrs')}${cdBox(mm,'Min')}${cdBox(ss,'Sec')}
+    </div>
+    <div class="cd-note" style="text-align:center">until the Leeds Knights send-off · 7pm, 4 Sep</div>
+    <div class="cd-note" style="text-align:center;font-weight:800;margin-top:4px"><span class="cd-bed">${icoFor('🛏')}</span>${Math.ceil(diff/86400000)} sleeps to go</div>`;
+}
+const cdBox=(n,l)=>`<div class="cd-box"><div class="cd-num">${String(n).padStart(2,'0')}</div><div class="cd-lab">${l}</div></div>`;
+setInterval(renderCountdown,1000);
+
+/* hero sparkles */
+(function(){
+  const h=document.getElementById('hero');
+  const pos=[[12,30],[26,64],[44,20],[62,58],[78,34],[88,66],[52,80],[34,84]];
+  pos.forEach((p,idx)=>{
+    const s=document.createElement('span');
+    s.className='spark';
+    s.style.left=p[0]+'%';s.style.top=p[1]+'%';
+    s.style.animationDelay=(idx*0.4)+'s';
+    h.appendChild(s);
+  });
+})();
+
+/* ============================================================
+   OVERVIEW · plan at a glance
+============================================================ */
+function renderGlance(){
+  const m=document.getElementById('glanceMount');
+  m.innerHTML=DAYS.map((d,i)=>`
+    <div class="glance-row" data-goday="${i}">
+      <div class="glance-date"><div class="d">${d.d}</div><div class="m">${d.m}</div></div>
+      <div class="glance-dot acc-${d.accent}"></div>
+      <div class="glance-body"><div class="gl1">${d.g1}</div><div class="gl2">${d.location}</div></div>
+      <div class="glance-chev">›</div>
+    </div>`).join('');
+  m.querySelectorAll('[data-goday]').forEach(el=>el.onclick=()=>openDay(+el.dataset.goday));
+  document.getElementById('villaBtn').href=mapTo(P.villa);
+}
+
+/* ============================================================
+   DAY BY DAY  (horizontal strip + single-day timeline)
+============================================================ */
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function weekdayOf(d){return WD[new Date(2026,8,+d.d,12).getDay()];}
+let activeDay=0;
+let dayView='plan';
+
+function renderDayStrip(){
+  const m=document.getElementById('dayStrip');
+  m.innerHTML=DAYS.map((d,i)=>{
+    const on=i===activeDay;
+    return `<button class="pill ${on?'on':''}" data-day="${i}"
+      style="${on?`background:var(--${d.accent});border-color:var(--${d.accent})`:''}">
+      <span class="pd">${weekdayOf(d)} ${d.d}</span>
+      <span class="pl">${d.short}</span></button>`;
+  }).join('');
+  m.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{activeDay=+b.dataset.day;dayView='plan';renderDays();});
+}
+
+function showDay(){
+  const d=DAYS[activeDay];
+  const panel=document.getElementById('dayPanel');
+
+  /* live Now / Next markers when viewing today's plan during the trip */
+  const t0=todayTripDay();
+  const isToday=!!(t0&&t0.idx===activeDay);
+  let nowIdx=-1;
+  if(isToday){
+    const mins=x=>{const mt=x.match(/(\d+):(\d+)\s*(am|pm)/i);if(!mt)return null;
+      let h=(+mt[1])%12;if(mt[3].toLowerCase()==='pm')h+=12;
+      let v=h*60+(+mt[2]);if(v===0)v=1440;return v;};
+    const nd=new Date();const nowM=nd.getHours()*60+nd.getMinutes();
+    d.plan.forEach((it,i)=>{const v=mins(it.t);if(v!==null&&v<=nowM)nowIdx=i;});
+  }
+
+  const timeline=d.plan.map((it,i)=>{
+    const state=isToday?(i===nowIdx?'now':(i===nowIdx+1?'next':'')):'';
+    const chip=state==='now'?'<span class="chip chip-now">Now</span>':state==='next'?'<span class="chip chip-next">Next</span>':'';
+    return `
+    <div class="tl-item ${state}">
+      <div class="tl-time">${it.t}</div>
+      <div class="tl-main">
+        <div class="tl-ic">${icoFor(it.i)}</div>
+        <div class="tl-t">${it.title}${chip}</div>
+        <div class="tl-n">${it.note}</div>
+        ${it.menu?`<div class="tl-menu"><a class="btn ghost sm" href="${it.menu}" target="_blank" rel="noopener">See the menu ›</a></div>`:''}
+      </div>
+    </div>`;}).join('');
+
+  const routes=d.routes.map(r=>`
+    <div class="route-item">
+      <div class="ri-t">${r[0]}<small>tap to open in Google Maps</small></div>
+      <a class="btn sm gold" style="margin-left:auto" href="${mapDir(r[1],r[2])}" target="_blank" rel="noopener">Route ›</a>
+    </div>`).join('') || '<p class="note">No drives on this day.</p>';
+
+  panel.innerHTML=`
+    <div class="day-hero acc-${d.accent}">
+      <div class="dh-day">${weekdayOf(d)} ${d.d} September · Day ${activeDay+1}</div>
+      <div class="dh-loc">${d.location}</div>
+      <div class="dh-sub">${d.g1}</div>
+    </div>
+    <div class="dtoggle">
+      <button class="${dayView==='plan'?'on':''}" data-view="plan">Timeline</button>
+      <button class="${dayView==='routes'?'on':''}" data-view="routes">Routes</button>
+    </div>
+    <div class="card" style="--accent:var(--${d.accent})">
+      ${dayView==='plan'?timeline:routes}
+    </div>`;
+
+  panel.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{dayView=b.dataset.view;showDay();});
+}
+
+function renderDays(){
+  renderDayStrip();
+  showDay();
+  const onPill=document.querySelector('#dayStrip .pill.on');
+  if(onPill)onPill.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+function openDay(i){
+  activeDay=i;dayView='plan';
+  switchTab('daybyday');
+  renderDays();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============================================================
+   RIDES
+============================================================ */
+let currentPark=store.get('curPark','magicKingdom');
+function rideKey(pk,name){return 'ride_'+pk+'_'+name.replace(/[^a-z0-9]/gi,'').slice(0,40);}
+function renderParkPick(){
+  const m=document.getElementById('parkPick');
+  m.innerHTML=Object.keys(PARKS).map(k=>{
+    const p=PARKS[k];const on=k===currentPark;
+    return `<button data-park="${k}" class="${on?'on':''}" style="${on?'background:var(--'+p.accent+')':''}">${p.name}</button>`;
+  }).join('');
+  m.querySelectorAll('[data-park]').forEach(b=>b.onclick=()=>{currentPark=b.dataset.park;store.set('curPark',currentPark);renderRides();});
+}
+function renderRides(){
+  renderParkPick();
+  const p=PARKS[currentPark];
+  document.getElementById('ridePark').textContent=p.name;
+  let done=0;
+  const rows=p.rides.map((r,i)=>{
+    const key=rideKey(currentPark,r.n);
+    const on=store.get(key,false); if(on)done++;
+    const rk=r.medal?`<div class="rk medal" style="background:transparent">${medalSvg(r.medal)}</div>`
+                    :`<div class="rk" style="background:var(--${p.accent})">${i+1}</div>`;
+    const score=`<small>Ebony ${r.e} · Jack ${r.j} · total ${r.t}</small>`;
+    return `<div class="ride ${on?'done':''}" data-ride="${key}">
+      ${rk}
+      <div class="rname">${r.n}${score}</div>
+      <div class="chk ${on?'on':''}">${on?'✓':''}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('rideMount').innerHTML=rows;
+  document.getElementById('rideProg').textContent=`${done}/${p.rides.length} done`;
+  document.querySelectorAll('#rideMount [data-ride]').forEach(el=>{
+    el.onclick=(ev)=>{const k=el.dataset.ride;const to=!store.get(k,false);store.set(k,to);
+      if(to)confetti(ev.clientX,ev.clientY);renderRides();};
+  });
+  renderTripStats();
+}
+
+/* trip-wide ride stats (Overview) */
+function renderTripStats(){
+  const m=document.getElementById('statsMount');
+  if(!m)return;
+  let total=0,done=0;
+  Object.keys(PARKS).forEach(k=>PARKS[k].rides.forEach(r=>{total++;if(store.get(rideKey(k,r.n),false))done++;}));
+  const pct=total?Math.round(done/total*100):0;
+  m.innerHTML=`<div class="stat-row">
+    <div><div class="pill-lab">Rides &amp; shows ticked</div><div class="st-big">${done}<span class="st-of"> / ${total}</span></div></div>
+    <div style="text-align:right"><div class="pill-lab">Mission</div><div class="st-big">${pct}%</div></div>
+  </div>
+  <div class="bud-bar"><span style="width:${pct}%;background:linear-gradient(90deg,var(--sky3),var(--gold))"></span></div>
+  <p class="note">Every ride you tick off, in any park, counts towards the mission.</p>`;
+}
+
+/* confetti when a ride is ticked */
+const REDUCE_MOTION=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(x,y){
+  if(REDUCE_MOTION)return;
+  const cols=['#ffc83d','#ff4d94','#12b5c9','#8b3ff2','#3fa64a','#ff7a59'];
+  for(let i=0;i<14;i++){
+    const s=document.createElement('span');
+    s.className='conf';
+    s.style.left=x+'px';s.style.top=y+'px';
+    s.style.background=cols[i%cols.length];
+    s.style.setProperty('--dx',(Math.random()*180-90)+'px');
+    s.style.animationDelay=(Math.random()*.08)+'s';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1300);
+  }
+}
+
+/* swipe left / right to move between days */
+(function(){
+  const panel=document.getElementById('dayPanel');
+  let sx=0,sy=0;
+  panel.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  panel.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dy)<60){
+      if(dx<0&&activeDay<DAYS.length-1)activeDay++;
+      else if(dx>0&&activeDay>0)activeDay--;
+      else return;
+      dayView='plan';renderDays();
+    }
+  },{passive:true});
+})();
+
+/* ============================================================
+   BUDGET
+============================================================ */
+const BUDGET_TOTAL=3000;
+const BUDGET_LINES=[
+ {k:"groceries",l:"Groceries &amp; villa food",s:"Big first shop + top-ups over two weeks",v:250},
+ {k:"sitdown",l:"Sit-down restaurants",s:"Golden Corral, Bob Evans, Denny's, IHOP, Rainforest Cafe, Senor Frog's, Sci-Fi, Cheddar's, Olive Garden, Topgolf, D&amp;B, Orange Lake",v:680},
+ {k:"quick",l:"Quick service in parks",s:"MK dinners, Epic Universe, CiCi's, McDonald's, Chick-fil-A",v:250},
+ {k:"snacks",l:"Park snacks, treats &amp; drinks",s:"Dole Whips, popcorn, Butterbeer, party treats",v:300},
+ {k:"parking",l:"Parking",s:"Disney parks ~$30, Epic ~$40, SeaWorld & Busch ~$30 (water parks free)",v:250},
+ {k:"fuel",l:"Fuel",s:"Daily park runs + the Tampa round-trip",v:200},
+ {k:"merch",l:"Gifts, sweets &amp; merch",s:"Character Warehouse, Five Below, souvenirs, gifts home",v:500}
+];
+function renderBudget(){
+  const m=document.getElementById('budMount');
+  m.innerHTML=BUDGET_LINES.map(b=>{
+    const v=store.get('bud_'+b.k,b.v);
+    return `<div class="bud-line">
+      <label>${b.l}<small>${b.s}</small></label>
+      <span class="cur">$</span>
+      <input type="number" inputmode="numeric" data-bud="${b.k}" value="${v}">
+    </div>`;
+  }).join('');
+  m.querySelectorAll('[data-bud]').forEach(inp=>{
+    inp.onchange=()=>{store.set('bud_'+inp.dataset.bud,Number(inp.value)||0);updateBudgetTotals();};
+  });
+  updateBudgetTotals();
+}
+function updateBudgetTotals(){
+  let spent=0;BUDGET_LINES.forEach(b=>spent+=store.get('bud_'+b.k,b.v));
+  const left=BUDGET_TOTAL-spent;
+  document.getElementById('budSpent').textContent='$'+spent.toLocaleString();
+  document.getElementById('budLeft').textContent='$'+left.toLocaleString();
+  const pct=Math.min(100,spent/BUDGET_TOTAL*100);
+  document.getElementById('budBar').style.width=pct+'%';
+  document.getElementById('budBarWrap').classList.toggle('over',left<0);
+  document.getElementById('budLeft').style.color=left<0?'var(--pink)':'var(--ink)';
+}
+
+/* ============================================================
+   PACKING LIST
+============================================================ */
+const PACKING={
+ "Miscellaneous":["Chargers","iPad","Phones","Kindle","Instax + film","Power bank","Headphones","Travel adaptor","Passports","Driving licences","Wallets","$100 cash","Printed itinerary","Printed boarding passes","Printed ESTA","Brita bottle","Notebook","Pens"],
+ "Toiletries":["Toothbrush x2","Toothpaste","Shower gel","Shower puff x2","Shampoo","Razor","Deodorant","Moisturiser","Face suncream","Spray suncream","Lip balms","Aftersun","Rennies","Ibuprofen","Dextrose","Immodium","Plasters","Blister plasters"],
+ "Toiletries (cont.)":["Cotton buds","Baby wipes","Clotrimazole","Afterbite","Sudocrem","Hair brush","Hair bobbles","Tweezers","Nail clippers","Magic leaves","Unstoppables","Toothpicks","Pads","Hand sani"],
+ "Jack's clothing":["Trainers x2","Crocs","Water shoes","White trainer socks x7","Undies x7","Shorts x4","Jeans x1","Tops x7","Hoodie x1","Caps x2","Sunglasses","Swim shorts x2","Rash vests x2","Beach towel","Loungefly x2","Rucksack x1","Watch","Rubber ring","Belt"],
+ "Ebony's clothing":["Trainers x2","Crocs","Water shoes","White trainer socks x7","Undies x7","Leggings x4","Dress x2","Tops x6","Cardigan x1","Ponytail cap","Sunglasses x3","Swimming costume x2","Bras x5","Beach towel","Mickey ears"]
+};
+function renderPacking(){buildChecklistAccordion('packMount',PACKING,'pack');}
+
+/* ============================================================
+   PRINT / RESERVATIONS CHECKLIST
+============================================================ */
+const PRINT={
+ "Travel documents":["Passports (both)","Printed boarding passes — outbound","Printed boarding passes — return","Printed ESTA (both)","Travel insurance documents","Car hire (Hertz) confirmation","Driving licences"],
+ "Hotels":["Holiday Inn Manchester Airport confirmation","Orange Lake Resort villa confirmation","Manchester Airport Drop & Go parking confirmation"],
+ "Park tickets":["Disney park tickets / passes","MNSSHP (Not-So-Scary) tickets — 8 Sep","Epic Universe tickets + Express Passes — 10 Sep","SeaWorld tickets + all-day dining pass — 12 Sep","Busch Gardens tickets + all-day dining pass — 15 Sep","Discovery Cove reservation — 7 Sep","Typhoon Lagoon / Blizzard Beach access"],
+ "Dining & show reservations":["Medieval Times booking — 11 Sep","Biergarten lunch — 13 Sep, 12:00","Sci-Fi Dine-In — 17 Sep","Fantasmic reserved seating — 17 Sep","Rainforest Cafe — 16 Sep","Any Disney dining reservations"]
+};
+function renderPrint(){buildChecklistAccordion('printMount',PRINT,'print');}
+
+function buildChecklistAccordion(mountId,data,prefix){
+  const m=document.getElementById(mountId);
+  m.innerHTML=Object.keys(data).map((grp,gi)=>{
+    const items=data[grp];
+    const doneCount=items.filter(it=>store.get(prefix+'_'+grp+'_'+it,false)).length;
+    const lines=items.map(it=>{
+      const key=prefix+'_'+grp+'_'+it;const on=store.get(key,false);
+      return `<div class="chkline ${on?'done':''}" data-ck="${key}">
+        <div class="cbox ${on?'on':''}">${on?'✓':''}</div><span class="lbl">${it}</span></div>`;
+    }).join('');
+    return `<div class="acc ${gi===0?'open':''}" id="${prefix}acc${gi}">
+      <div class="acc-h" data-acc="${prefix}acc${gi}">${grp}
+        <span class="ac-count" id="${prefix}cnt${gi}">${doneCount}/${items.length}</span></div>
+      <div class="acc-b"><div class="cols2">${lines}</div></div>
+    </div>`;
+  }).join('');
+  m.querySelectorAll('[data-acc]').forEach(h=>h.onclick=()=>document.getElementById(h.dataset.acc).classList.toggle('open'));
+  m.querySelectorAll('[data-ck]').forEach(el=>el.onclick=()=>{
+    const k=el.dataset.ck;store.set(k,!store.get(k,false));buildChecklistAccordion(mountId,data,prefix);
+  });
+}
+
+/* ============================================================
+   WHAT'S NEXT · QUIZ
+============================================================ */
+let quizState={step:'start',imaginedDay:null};
+function nextReservedDining(fromIdx){
+  for(let i=fromIdx;i<DAYS.length;i++){
+    const timed=DAYS[i].dining.find(d=>/reserved|12:00|dining pass|Medieval/i.test(d[0]+' '+d[1]));
+    if(timed)return {day:DAYS[i],dine:timed};
+  }
+  return null;
+}
+function renderQuiz(){
+  const m=document.getElementById('quizMount');
+  const t=todayTripDay();
+
+  let ctxIdx, ctxDay;
+  if(quizState.imaginedDay!==null){ctxIdx=quizState.imaginedDay;ctxDay=DAYS[ctxIdx];}
+  else if(t){ctxIdx=t.idx;ctxDay=t.day;}
+
+  if(quizState.step==='start'){
+    if(!t){
+      const opts=DAYS.map((d,i)=>`<option value="${i}">${d.d} Sep · ${d.location}</option>`).join('');
+      m.innerHTML=`<div class="q-title">Which day are you imagining?</div>
+        <div class="q-sub">The trip hasn't started yet — pick a day to play with.
+        <span class="note">(Once the holiday starts, only today's options will show.)</span></div>
+        <div class="q-opts"><select id="imagineSel">${opts}</select>
+        <button id="imagineGo">Let's go ›</button></div>`;
+      document.getElementById('imagineGo').onclick=()=>{
+        quizState.imaginedDay=+document.getElementById('imagineSel').value;
+        quizState.step='mood';renderQuiz();
+      };
+      return;
+    }
+    quizState.step='confirmLoc';renderQuiz();return;
+  }
+
+  if(quizState.step==='confirmLoc'){
+    m.innerHTML=`<div class="q-title">Where are you right now?</div>
+      <div class="q-sub">Today's plan is ${ctxDay.location}.</div>
+      <div class="q-opts">
+        <button data-loc="here"><span class="qic">${icoFor('📍')}</span>${ctxDay.location}</button>
+        <button data-loc="villa"><span class="qic">${icoFor('🏝')}</span>Back at the villa / elsewhere</button>
+      </div>`;
+    m.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>{
+      quizState.loc=b.dataset.loc;quizState.step='mood';renderQuiz();
+    });
+    return;
+  }
+
+  if(quizState.step==='mood'){
+    const loc=quizState.loc==='villa'?'the villa':ctxDay.location;
+    m.innerHTML=`<div class="q-title">How are you feeling?</div>
+      <div class="q-sub">You're at ${loc} ${quizState.imaginedDay!==null?'(imagining '+ctxDay.d+' Sep)':''}.</div>
+      <div class="q-opts">
+        <button data-mood="bored"><span class="qic">${icoFor('🎢')}</span>Bored — what next?</button>
+        <button data-mood="hungry"><span class="qic">${icoFor('🍔')}</span>Hungry — where to eat?</button>
+      </div>
+      <button class="q-back" id="qReset">Start again</button>`;
+    m.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{quizState.mood=b.dataset.mood;quizState.step='result';renderQuiz();});
+    document.getElementById('qReset').onclick=resetQuiz;
+    return;
+  }
+
+  if(quizState.step==='result'){
+    let html='';
+    const parkKey=ctxDay.park&&DAY_PARK_KEY[ctxDay.park]?DAY_PARK_KEY[ctxDay.park]:null;
+    const atVilla=quizState.loc==='villa';
+
+    if(quizState.mood==='bored'){
+      if(parkKey && !atVilla){
+        const p=PARKS[parkKey];
+        const next=p.rides.find(r=>!store.get(rideKey(parkKey,r.n),false));
+        if(next){
+          html=`<div class="q-result">
+            <div class="qr-k">Do this next at ${p.name}</div>
+            <div class="qr-big">${next.n}</div>
+            <div class="qr-s">Top of your list that you haven't ticked off yet.</div>
+            <button class="btn gold" id="tickNext">Tick it off ✓</button>
+          </div>`;
+        } else {
+          html=`<div class="q-result"><div class="qr-k">${p.name}</div>
+            <div class="qr-big">You've done them all! 🎉</div>
+            <div class="qr-s">Every ride on your list is ticked. Go round again on your favourites.</div></div>`;
+        }
+      } else if(ctxDay.park==='discovery'){
+        html=suggestBox("Discovery Cove","Float the lazy river, snorkel the Grand Reef, or just relax on the beach — it's all-inclusive.");
+      } else if(ctxDay.park==='springs'){
+        html=suggestBox("Disney Springs","Wander the shops, catch some live music, or grab a Gideon's cookie.");
+      } else {
+        const s=DAY_SUGGEST[ctxDay.id]||"Take it easy and enjoy the day.";
+        html=suggestBox("Idea for today",s);
+      }
+    } else { // hungry
+      const nr=nextReservedDining(ctxIdx);
+      const nrNote=nr?`<div class="qr-s" style="font-size:12.5px;margin-top:10px">
+        Next booked meal: <b>${nr.dine[0]}</b> — ${nr.day.d} Sep.</div>`:'';
+      if(parkKey && !atVilla && SNACKS[parkKey]){
+        const s=SNACKS[parkKey];
+        html=`<div class="q-result"><div class="qr-k">Grab a snack</div>
+          <div class="qr-big">${s.n}</div><div class="qr-s">${s.s}</div>${nrNote}</div>`;
+      } else if(SNACKS[ctxDay.park]){
+        const s=SNACKS[ctxDay.park];
+        html=`<div class="q-result"><div class="qr-k">Grab a snack</div>
+          <div class="qr-big">${s.n}</div><div class="qr-s">${s.s}</div>${nrNote}</div>`;
+      } else {
+        const dn=ctxDay.dining[0];
+        html=`<div class="q-result"><div class="qr-k">Food idea</div>
+          <div class="qr-big">${dn?dn[0]:'Something local'}</div>
+          <div class="qr-s">${dn?dn[1]:'Check the day-by-day guide for options.'}</div>
+          ${dn?`<a class="btn ghost sm" href="${dn[2]}" target="_blank" rel="noopener" style="margin-top:10px">See the menu ›</a>`:''}
+          ${nrNote}</div>`;
+      }
+    }
+    m.innerHTML=html+`<button class="q-back" id="qReset2">Ask me something else</button>`;
+    const tn=document.getElementById('tickNext');
+    if(tn)tn.onclick=()=>{
+      const p=PARKS[parkKey];const next=p.rides.find(r=>!store.get(rideKey(parkKey,r.n),false));
+      if(next)store.set(rideKey(parkKey,next.n),true);
+      renderQuiz();renderRides();
+    };
+    document.getElementById('qReset2').onclick=resetQuiz;
+    return;
+  }
+}
+function suggestBox(k,s){return `<div class="q-result"><div class="qr-k">${k}</div>
+  <div class="qr-big">Something to do</div><div class="qr-s">${s}</div></div>`;}
+function resetQuiz(){quizState={step:'start',imaginedDay:null};renderQuiz();}
+
+/* ============================================================
+   TABS
+============================================================ */
+function switchTab(id){
+  document.body.dataset.tab=id;
+  store.set('lastTab',id);
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='daybyday')renderDays();
+  if(id==='rides')renderRides();
+  if(id==='whatsnext'){quizState={step:'start',imaginedDay:null};renderQuiz();}
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+
+/* ============================================================
+   INIT
+============================================================ */
+(function init(){
+  const t=todayTripDay();
+  activeDay=t?t.idx:0;
+})();
+renderCountdown();
+renderGlance();
+renderDays();
+renderRides();
+renderBudget();
+renderPacking();
+renderPrint();
+renderQuiz();
+
+/* reopen where you left off + offer install when running in Safari */
+(function(){
+  const lt=store.get('lastTab','overview');
+  if(lt!=='overview'&&document.querySelector('#tabs button[data-tab="'+lt+'"]'))switchTab(lt);
+  const el=document.getElementById('a2hs');
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  if(el&&isIOS&&!standalone&&!store.get('a2hsDismissed',false))el.classList.remove('hidden');
+  const x=document.getElementById('a2hsClose');
+  if(x)x.onclick=()=>{store.set('a2hsDismissed',true);el.classList.add('hidden');};
+})();
+
+/* offline: cache this page so it works from the Home Screen */
+if('serviceWorker' in navigator){
+  try{
+    const sw=`self.addEventListener('install',e=>self.skipWaiting());
+    self.addEventListener('activate',e=>self.clients.claim());
+    self.addEventListener('fetch',e=>{
+      e.respondWith(caches.open('orlando-v8').then(async c=>{
+        const cached=await c.match(e.request);
+        const net=fetch(e.request).then(r=>{if(r&&r.status===200&&e.request.method==='GET')c.put(e.request,r.clone());return r;}).catch(()=>cached);
+        return cached||net;
+      }));
+    });`;
+    const blob=new Blob([sw],{type:'text/javascript'});
+    navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+  }catch(e){}
+}
+</script>
+</body>
+</html>
